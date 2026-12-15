@@ -17,6 +17,13 @@ const nodesOf = (root) => {
   return out.join(' | ');
 };
 const ref = await page.$$eval('section.slide', (els, f) => els.map((e) => new Function('return ' + f)()(e)), nodesOf.toString());
+// Wording changes the team asked for after the port: [slide index, original, new].
+const APPROVED = [
+  [6, '(open-source GitHub skill)', '(open-source | skill from GitHub)'],
+  [6, 'how far from the plain chatbot', 'how far from the plain chatbot (based on the current corpus of products)'],
+  [6, ' | Synthetic Shark Tank | · MGMT6114 Creative Idea Generation with AI | 05 / 07', ''], // footer removed
+];
+for (const [i, from, to] of APPROVED) ref[i] = ref[i].replace(from, to);
 await page.goto(base + '#1');
 await page.waitForSelector('.deck.is-ready');
 const app = await page.$$eval('.frame > .slide', (els, f) =>
@@ -31,6 +38,6 @@ ref.forEach((t, i) => {
     console.log(`#${i + 1} DIFFERS at ${k}:\n  ref: …${t.slice(Math.max(0, k - 40), k + 60)}\n  app: …${(app[i] || '').slice(Math.max(0, k - 40), k + 60)}`);
   }
 });
-console.log(bad ? `${bad} slide(s) differ` : 'all 15 slides: wording identical');
+console.log(bad ? `${bad} slide(s) differ` : 'all 15 slides: wording identical (apart from approved edits)');
 await browser.close();
 process.exit(bad ? 1 : 0);

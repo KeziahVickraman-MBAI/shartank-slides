@@ -79,7 +79,7 @@ export default function Slide07() {
           </b>
           {" "}
           <div style={{ display: "flex", alignItems: "stretch", gap: "8px", flex: "1" }}>
-            <div className="card c-white lift" style={{ flex: "1 1 0", minWidth: "0", padding: "9px 7px", boxShadow: "3px 4px 0 var(--ink)", borderRadius: "16px", textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center" }}>
+            <div className="card c-white lift" style={{ flex: "0.95 1 0", minWidth: "0", padding: "9px 7px", boxShadow: "3px 4px 0 var(--ink)", borderRadius: "16px", textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                 <span className="num" style={{ width: "24px", height: "24px", fontSize: "12px" }}>1</span>
                 <div style={{ width: "48px", height: "48px", borderRadius: "13px", background: "var(--belly)", border: "2.5px solid var(--ink)", display: "grid", placeItems: "center" }}>
@@ -95,7 +95,7 @@ export default function Slide07() {
               <div style={{ fontSize: "13px", lineHeight: "1.3", marginTop: "3px" }}>5 answers on the problem</div>
             </div>
             <span style={{ fontWeight: "800", fontSize: "22px", flex: "none", alignSelf: "center" }}>→</span>
-            <div className="card c-white lift" style={{ flex: "1 1 0", minWidth: "0", padding: "9px 7px", boxShadow: "3px 4px 0 var(--ink)", borderRadius: "16px", textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center" }}>
+            <div className="card c-white lift" style={{ flex: "0.85 1 0", minWidth: "0", padding: "9px 7px", boxShadow: "3px 4px 0 var(--ink)", borderRadius: "16px", textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                 <span className="num" style={{ width: "24px", height: "24px", fontSize: "12px" }}>2</span>
                 <div style={{ width: "48px", height: "48px", borderRadius: "13px", background: "var(--gold)", border: "2.5px solid var(--ink)", display: "grid", placeItems: "center" }}>
@@ -143,11 +143,11 @@ export default function Slide07() {
               {" "}
               <span className="step-rule" aria-hidden="true" />
               <b style={{ fontFamily: "Fraunces", fontSize: "14px", lineHeight: "1.15", marginTop: "6px", whiteSpace: "nowrap" }}>Antialgorithm</b>
-              <div style={{ fontSize: "12px", fontWeight: "700", color: "var(--sea-d)", marginTop: "1px" }}>(open-source GitHub skill)</div>
+              <div style={{ fontSize: "12px", fontWeight: "700", color: "var(--sea-d)", marginTop: "1px" }}><span style={{ whiteSpace: "nowrap" }}>(open-source</span> skill from GitHub)</div>
               <div style={{ fontSize: "13px", lineHeight: "1.3", marginTop: "3px" }}>name the obvious answer, avoid it</div>
             </div>
             <span style={{ fontWeight: "800", fontSize: "22px", flex: "none", alignSelf: "center" }}>→</span>
-            <div className="card c-white lift" style={{ flex: "2.3 1 0", minWidth: "0", padding: "9px 10px", boxShadow: "3px 4px 0 var(--ink)", borderRadius: "16px", display: "flex", flexDirection: "column" }}>
+            <div className="card c-white lift" style={{ flex: "2.25 1 0", minWidth: "0", padding: "9px 10px", boxShadow: "3px 4px 0 var(--ink)", borderRadius: "16px", display: "flex", flexDirection: "column" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                 <span className="num" style={{ width: "24px", height: "24px", fontSize: "12px" }}>5</span>
                 <div style={{ width: "48px", height: "48px", borderRadius: "13px", background: "var(--mint)", border: "2.5px solid var(--ink)", display: "grid", placeItems: "center" }}>
@@ -175,7 +175,7 @@ export default function Slide07() {
               </div>
             </div>
             <span style={{ fontWeight: "800", fontSize: "22px", flex: "none", alignSelf: "center" }}>→</span>
-            <div className="card c-white lift" style={{ flex: "1 1 0", minWidth: "0", padding: "9px 7px", boxShadow: "3px 4px 0 var(--ink)", borderRadius: "16px", textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center" }}>
+            <div className="card c-white lift" style={{ flex: "1.3 1 0", minWidth: "0", padding: "9px 7px", boxShadow: "3px 4px 0 var(--ink)", borderRadius: "16px", textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                 <span className="num" style={{ width: "24px", height: "24px", fontSize: "12px" }}>6</span>
                 <div style={{ width: "48px", height: "48px", borderRadius: "13px", background: "var(--sea)", border: "2.5px solid var(--ink)", display: "grid", placeItems: "center" }}>
@@ -189,7 +189,7 @@ export default function Slide07() {
               {" "}
               <span className="step-rule" aria-hidden="true" />
               <b style={{ fontFamily: "Fraunces", fontSize: "16px", lineHeight: "1.15", marginTop: "6px" }}>Novelty measured</b>
-              <div style={{ fontSize: "13px", lineHeight: "1.3", marginTop: "3px" }}>how far from the plain chatbot</div>
+              <div style={{ fontSize: "13px", lineHeight: "1.3", marginTop: "3px" }}>how far from the plain chatbot (based on the current corpus of products)</div>
             </div>
           </div>
         </div>
@@ -229,14 +229,6 @@ export default function Slide07() {
           {" "}·{" "}
           <span className="hand" style={{ fontSize: "21px" }}>then out comes a plan: launch gates, a BMC, STL + OpenSCAD</span>
         </p>
-      </div>
-      {" "}
-      <div className="foot">
-        <span>
-          <b>Synthetic Shark Tank</b>
-          {" "}· MGMT6114 Creative Idea Generation with AI
-        </span>
-        <span>05 / 07</span>
       </div>
     </section>
   );
