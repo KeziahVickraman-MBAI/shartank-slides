@@ -189,7 +189,7 @@ export default function Slide07() {
               {" "}
               <span className="step-rule" aria-hidden="true" />
               <b style={{ fontFamily: "Fraunces", fontSize: "16px", lineHeight: "1.15", marginTop: "6px" }}>Novelty measured</b>
-              <div style={{ fontSize: "13px", lineHeight: "1.3", marginTop: "3px" }}>how far from the plain chatbot (based on the current corpus of products)</div>
+              <div style={{ fontSize: "13px", lineHeight: "1.3", marginTop: "3px" }}>how far from what a plain chatbot suggests for the same brief</div>
             </div>
           </div>
         </div>
