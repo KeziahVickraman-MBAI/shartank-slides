@@ -1,3 +1,6 @@
+import ReplayButton from "./ReplayButton";
+
+/** 02 · Inside each diamond: cards drop into each funnel, then the gold output pops in. */
 export default function Slide04() {
   return (
     <section className="slide">
@@ -17,12 +20,12 @@ export default function Slide04() {
           <div className="lbl" style={{ marginBottom: "6px" }}>1 · What we threw in: class concepts</div>
           {" "}
           <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", justifyContent: "center", height: "118px", alignContent: "center", padding: "0 6px" }}>
-            <span className="chip" style={{ background: "#fff", fontSize: "13.5px", transform: "rotate(-4deg)" }}>Regression to the mean</span>
-            <span className="chip" style={{ background: "#fff", fontSize: "13.5px", transform: "rotate(3deg)" }}>Play</span>
-            <span className="chip" style={{ background: "#fff", fontSize: "13.5px", transform: "rotate(-2deg)" }}>Design thinking</span>
-            <span className="chip" style={{ background: "#fff", fontSize: "13.5px", transform: "rotate(4deg)" }}>Double Diamond</span>
-            <span className="chip" style={{ background: "#fff", fontSize: "13.5px", transform: "rotate(-3deg)" }}>Human vs AI intelligence</span>
-            <span className="chip" style={{ background: "#fff", fontSize: "13.5px", transform: "rotate(2deg)" }}>Business models</span>
+            <span className="chip a-drop" style={{ "--i": 0, "--col": 0, background: "#fff", fontSize: "13.5px", transform: "rotate(-4deg)" }}>Regression to the mean</span>
+            <span className="chip a-drop" style={{ "--i": 1, "--col": 0, background: "#fff", fontSize: "13.5px", transform: "rotate(3deg)" }}>Play</span>
+            <span className="chip a-drop" style={{ "--i": 2, "--col": 0, background: "#fff", fontSize: "13.5px", transform: "rotate(-2deg)" }}>Design thinking</span>
+            <span className="chip a-drop" style={{ "--i": 3, "--col": 0, background: "#fff", fontSize: "13.5px", transform: "rotate(4deg)" }}>Double Diamond</span>
+            <span className="chip a-drop" style={{ "--i": 4, "--col": 0, background: "#fff", fontSize: "13.5px", transform: "rotate(-3deg)" }}>Human vs AI intelligence</span>
+            <span className="chip a-drop" style={{ "--i": 5, "--col": 0, background: "#fff", fontSize: "13.5px", transform: "rotate(2deg)" }}>Business models</span>
           </div>
           {" "}
           <svg viewBox="0 0 330 130" style={{ width: "330px", display: "block", marginTop: "6px" }}>
@@ -32,7 +35,7 @@ export default function Slide04() {
             <path d="M158 78 L165 86 L172 78" fill="none" stroke="#1f3347" strokeWidth="2.5" />
           </svg>
           {" "}
-          <div className="card c-gold" style={{ padding: "10px 14px", marginTop: "8px", textAlign: "center", width: "300px", height: "76px", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "3px 4px 0 var(--ink)" }}>
+          <div className="card c-gold a-pop" style={{ "--col": 0, padding: "10px 14px", marginTop: "8px", textAlign: "center", width: "300px", height: "76px", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "3px 4px 0 var(--ink)" }}>
             <b style={{ fontFamily: "Fraunces", fontSize: "18px", lineHeight: "1.2" }}>Synthetic Shark Tank</b>
           </div>
         </div>
@@ -40,13 +43,13 @@ export default function Slide04() {
           <div className="lbl" style={{ marginBottom: "6px" }}>2 · Frameworks to judge with</div>
           {" "}
           <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", justifyContent: "center", height: "118px", alignContent: "center", padding: "0 6px" }}>
-            <span className="chip" style={{ background: "#fff", fontSize: "13.5px", transform: "rotate(-4deg)" }}>Play (March)</span>
-            <span className="chip" style={{ background: "#fff", fontSize: "13.5px", transform: "rotate(3deg)" }}>DVF</span>
-            <span className="chip" style={{ background: "#fff", fontSize: "13.5px", transform: "rotate(-2deg)" }}>Boden</span>
-            <span className="chip" style={{ background: "#fff", fontSize: "13.5px", transform: "rotate(4deg)" }}>Norman</span>
-            <span className="chip" style={{ background: "#fff", fontSize: "13.5px", transform: "rotate(-3deg)" }}>TRIZ</span>
-            <span className="chip" style={{ background: "#fff", fontSize: "13.5px", transform: "rotate(2deg)" }}>Ten Types</span>
-            <span className="chip" style={{ background: "#fff", fontSize: "13.5px", transform: "rotate(-3deg)" }}>SCAMPER</span>
+            <span className="chip a-drop" style={{ "--i": 0, "--col": 1, background: "#fff", fontSize: "13.5px", transform: "rotate(-4deg)" }}>Play (March)</span>
+            <span className="chip a-drop" style={{ "--i": 1, "--col": 1, background: "#fff", fontSize: "13.5px", transform: "rotate(3deg)" }}>DVF</span>
+            <span className="chip a-drop" style={{ "--i": 2, "--col": 1, background: "#fff", fontSize: "13.5px", transform: "rotate(-2deg)" }}>Boden</span>
+            <span className="chip a-drop" style={{ "--i": 3, "--col": 1, background: "#fff", fontSize: "13.5px", transform: "rotate(4deg)" }}>Norman</span>
+            <span className="chip a-drop" style={{ "--i": 4, "--col": 1, background: "#fff", fontSize: "13.5px", transform: "rotate(-3deg)" }}>TRIZ</span>
+            <span className="chip a-drop" style={{ "--i": 5, "--col": 1, background: "#fff", fontSize: "13.5px", transform: "rotate(2deg)" }}>Ten Types</span>
+            <span className="chip a-drop" style={{ "--i": 6, "--col": 1, background: "#fff", fontSize: "13.5px", transform: "rotate(-3deg)" }}>SCAMPER</span>
           </div>
           {" "}
           <svg viewBox="0 0 330 130" style={{ width: "330px", display: "block", marginTop: "6px" }}>
@@ -56,7 +59,7 @@ export default function Slide04() {
             <path d="M158 78 L165 86 L172 78" fill="none" stroke="#1f3347" strokeWidth="2.5" />
           </svg>
           {" "}
-          <div className="card c-gold" style={{ padding: "10px 14px", marginTop: "8px", textAlign: "center", width: "300px", height: "76px", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "3px 4px 0 var(--ink)" }}>
+          <div className="card c-gold a-pop" style={{ "--col": 1, padding: "10px 14px", marginTop: "8px", textAlign: "center", width: "300px", height: "76px", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "3px 4px 0 var(--ink)" }}>
             <b style={{ fontFamily: "Fraunces", fontSize: "18px", lineHeight: "1.2" }}>
               What-if cards to play,
               <br />
@@ -68,12 +71,12 @@ export default function Slide04() {
           <div className="lbl" style={{ marginBottom: "6px" }}>3 · Our teammate’s problems</div>
           {" "}
           <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", justifyContent: "center", height: "118px", alignContent: "center", padding: "0 6px" }}>
-            <span className="chip" style={{ background: "#fff", fontSize: "13.5px", transform: "rotate(-4deg)" }}>No R&D team</span>
-            <span className="chip" style={{ background: "#fff", fontSize: "13.5px", transform: "rotate(3deg)" }}>Ideas feel ordinary</span>
-            <span className="chip" style={{ background: "#fff", fontSize: "13.5px", transform: "rotate(-2deg)" }}>Expand or innovate?</span>
-            <span className="chip" style={{ background: "#fff", fontSize: "13.5px", transform: "rotate(4deg)" }}>Which materials?</span>
-            <span className="chip" style={{ background: "#fff", fontSize: "13.5px", transform: "rotate(-3deg)" }}>Is it new?</span>
-            <span className="chip" style={{ background: "#fff", fontSize: "13.5px", transform: "rotate(2deg)" }}>Where do ideas sit?</span>
+            <span className="chip a-drop" style={{ "--i": 0, "--col": 2, background: "#fff", fontSize: "13.5px", transform: "rotate(-4deg)" }}>No R&D team</span>
+            <span className="chip a-drop" style={{ "--i": 1, "--col": 2, background: "#fff", fontSize: "13.5px", transform: "rotate(3deg)" }}>Ideas feel ordinary</span>
+            <span className="chip a-drop" style={{ "--i": 2, "--col": 2, background: "#fff", fontSize: "13.5px", transform: "rotate(-2deg)" }}>Expand or innovate?</span>
+            <span className="chip a-drop" style={{ "--i": 3, "--col": 2, background: "#fff", fontSize: "13.5px", transform: "rotate(4deg)" }}>Which materials?</span>
+            <span className="chip a-drop" style={{ "--i": 4, "--col": 2, background: "#fff", fontSize: "13.5px", transform: "rotate(-3deg)" }}>Is it new?</span>
+            <span className="chip a-drop" style={{ "--i": 5, "--col": 2, background: "#fff", fontSize: "13.5px", transform: "rotate(2deg)" }}>Where do ideas sit?</span>
           </div>
           {" "}
           <svg viewBox="0 0 330 130" style={{ width: "330px", display: "block", marginTop: "6px" }}>
@@ -83,7 +86,7 @@ export default function Slide04() {
             <path d="M158 78 L165 86 L172 78" fill="none" stroke="#1f3347" strokeWidth="2.5" />
           </svg>
           {" "}
-          <div className="card c-gold" style={{ padding: "10px 14px", marginTop: "8px", textAlign: "center", width: "300px", height: "76px", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "3px 4px 0 var(--ink)" }}>
+          <div className="card c-gold a-pop" style={{ "--col": 2, padding: "10px 14px", marginTop: "8px", textAlign: "center", width: "300px", height: "76px", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "3px 4px 0 var(--ink)" }}>
             <b style={{ fontFamily: "Fraunces", fontSize: "18px", lineHeight: "1.2" }}>
               A new product:
               <br />
@@ -93,6 +96,7 @@ export default function Slide04() {
         </div>
       </div>
       {" "}
+      <ReplayButton />
       <div className="foot">
         <span>
           <b>Synthetic Shark Tank</b>

@@ -5,8 +5,11 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "start": "npx serve out",
+    "lint": "eslint",
+    "qa:serve": "npx serve out -l 4310",
+    "qa:baseline": "node scripts/baseline.mjs",
+    "qa": "node scripts/shoot.mjs && node scripts/diff.mjs qa/baseline qa/app qa/diff-app && node scripts/text-check.mjs && node scripts/interactions.mjs && node scripts/layout-audit.mjs && node scripts/axe.mjs"
   },
   "dependencies": {
     "next": "16.5.1",
@@ -14,6 +17,7 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",

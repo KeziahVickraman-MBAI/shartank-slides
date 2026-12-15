@@ -1,3 +1,6 @@
+import ConceptGrid from "./ConceptGrid";
+
+/** Appendix concept cards: click a card for a focus state; source links open in a new tab. */
 export default function Slide12() {
   return (
     <section className="slide">
@@ -12,8 +15,8 @@ export default function Slide12() {
         <em>push ideas further</em>
       </h1>
       {" "}
-      <div className="grid" style={{ gridTemplateColumns: "repeat(3,1fr)", gridAutoRows: "1fr", gap: "18px 20px", marginTop: "16px", height: "500px" }}>
-        <div className="card c-white" style={{ padding: "12px 15px 10px", display: "flex", flexDirection: "column", boxShadow: "4px 5px 0 var(--ink)" }}>
+      <ConceptGrid style={{ gridTemplateColumns: "repeat(3,1fr)", gridAutoRows: "1fr", gap: "18px 20px", marginTop: "16px", height: "500px" }}>
+        <div className="card c-white" tabIndex={0} style={{ padding: "12px 15px 10px", display: "flex", flexDirection: "column", boxShadow: "4px 5px 0 var(--ink)" }}>
           <div style={{ display: "flex", gap: "11px", alignItems: "center" }}>
             <div style={{ width: "52px", height: "52px", borderRadius: "14px", background: "var(--mint)", border: "2.5px solid var(--ink)", flex: "none", display: "grid", placeItems: "center" }}>
               <svg viewBox="0 0 60 60" width="42" height="42">
@@ -21,7 +24,7 @@ export default function Slide12() {
                 <text x="30" y="37" textAnchor="middle" fontFamily="Fraunces" fontWeight="800" fontSize="20" fill="#1f3347">S·C·A</text>
               </svg>
             </div>
-            <h3 style={{ fontSize: "19px", lineHeight: "1.1" }}>SCAMPER</h3>
+            <h3 aria-level={2} style={{ fontSize: "19px", lineHeight: "1.1" }}>SCAMPER</h3>
           </div>
           {" "}
           <p style={{ fontSize: "15px", lineHeight: "1.38", marginTop: "10px" }}>
@@ -36,7 +39,7 @@ export default function Slide12() {
           {" "}
           <div style={{ marginTop: "auto", paddingTop: "7px", fontSize: "13px", color: "var(--muted)", fontStyle: "italic", borderTop: "1.5px dashed #cfc6b3" }}>Eberle (1971), from Osborn (1953)</div>
         </div>
-        <div className="card c-white" style={{ padding: "12px 15px 10px", display: "flex", flexDirection: "column", boxShadow: "4px 5px 0 var(--ink)" }}>
+        <div className="card c-white" tabIndex={0} style={{ padding: "12px 15px 10px", display: "flex", flexDirection: "column", boxShadow: "4px 5px 0 var(--ink)" }}>
           <div style={{ display: "flex", gap: "11px", alignItems: "center" }}>
             <div style={{ width: "52px", height: "52px", borderRadius: "14px", background: "var(--blush)", border: "2.5px solid var(--ink)", flex: "none", display: "grid", placeItems: "center" }}>
               <svg viewBox="0 0 60 60" width="42" height="42">
@@ -45,7 +48,7 @@ export default function Slide12() {
                 <circle cx="30" cy="31" r="5" fill="#e2685a" stroke="#1f3347" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
               </svg>
             </div>
-            <h3 style={{ fontSize: "19px", lineHeight: "1.1" }}>TRIZ</h3>
+            <h3 aria-level={2} style={{ fontSize: "19px", lineHeight: "1.1" }}>TRIZ</h3>
           </div>
           {" "}
           <p style={{ fontSize: "15px", lineHeight: "1.38", marginTop: "10px" }}>
@@ -60,7 +63,7 @@ export default function Slide12() {
           {" "}
           <div style={{ marginTop: "auto", paddingTop: "7px", fontSize: "13px", color: "var(--muted)", fontStyle: "italic", borderTop: "1.5px dashed #cfc6b3" }}>Altshuller (1984)</div>
         </div>
-        <div className="card c-white" style={{ padding: "12px 15px 10px", display: "flex", flexDirection: "column", boxShadow: "4px 5px 0 var(--ink)" }}>
+        <div className="card c-white" tabIndex={0} style={{ padding: "12px 15px 10px", display: "flex", flexDirection: "column", boxShadow: "4px 5px 0 var(--ink)" }}>
           <div style={{ display: "flex", gap: "11px", alignItems: "center" }}>
             <div style={{ width: "52px", height: "52px", borderRadius: "14px", background: "var(--sea)", border: "2.5px solid var(--ink)", flex: "none", display: "grid", placeItems: "center" }}>
               <svg viewBox="0 0 60 60" width="42" height="42">
@@ -69,7 +72,7 @@ export default function Slide12() {
                 <path d="M26 26 H 34 M26 34 H 34" stroke="#1f3347" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
               </svg>
             </div>
-            <h3 style={{ fontSize: "19px", lineHeight: "1.1" }}>Forced analogy</h3>
+            <h3 aria-level={2} style={{ fontSize: "19px", lineHeight: "1.1" }}>Forced analogy</h3>
           </div>
           {" "}
           <p style={{ fontSize: "15px", lineHeight: "1.38", marginTop: "10px" }}>
@@ -84,7 +87,7 @@ export default function Slide12() {
           {" "}
           <div style={{ marginTop: "auto", paddingTop: "7px", fontSize: "13px", color: "var(--muted)", fontStyle: "italic", borderTop: "1.5px dashed #cfc6b3" }}>Gentner (1983)</div>
         </div>
-        <div className="card c-white" style={{ padding: "12px 15px 10px", display: "flex", flexDirection: "column", boxShadow: "4px 5px 0 var(--ink)" }}>
+        <div className="card c-white" tabIndex={0} style={{ padding: "12px 15px 10px", display: "flex", flexDirection: "column", boxShadow: "4px 5px 0 var(--ink)" }}>
           <div style={{ display: "flex", gap: "11px", alignItems: "center" }}>
             <div style={{ width: "52px", height: "52px", borderRadius: "14px", background: "var(--aqua)", border: "2.5px solid var(--ink)", flex: "none", display: "grid", placeItems: "center" }}>
               <svg viewBox="0 0 60 60" width="42" height="42">
@@ -100,7 +103,7 @@ export default function Slide12() {
                 <circle cx="50" cy="36" r="4" fill="#f2c14e" stroke="#1f3347" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
               </svg>
             </div>
-            <h3 style={{ fontSize: "19px", lineHeight: "1.1" }}>Ten Types of Innovation</h3>
+            <h3 aria-level={2} style={{ fontSize: "19px", lineHeight: "1.1" }}>Ten Types of Innovation</h3>
           </div>
           {" "}
           <p style={{ fontSize: "15px", lineHeight: "1.38", marginTop: "10px" }}>
@@ -115,7 +118,7 @@ export default function Slide12() {
           {" "}
           <div style={{ marginTop: "auto", paddingTop: "7px", fontSize: "13px", color: "var(--muted)", fontStyle: "italic", borderTop: "1.5px dashed #cfc6b3" }}>Keeley et al. (2013)</div>
         </div>
-        <div className="card c-white" style={{ padding: "12px 15px 10px", display: "flex", flexDirection: "column", boxShadow: "4px 5px 0 var(--ink)" }}>
+        <div className="card c-white" tabIndex={0} style={{ padding: "12px 15px 10px", display: "flex", flexDirection: "column", boxShadow: "4px 5px 0 var(--ink)" }}>
           <div style={{ display: "flex", gap: "11px", alignItems: "center" }}>
             <div style={{ width: "52px", height: "52px", borderRadius: "14px", background: "var(--blush)", border: "2.5px solid var(--ink)", flex: "none", display: "grid", placeItems: "center" }}>
               <svg viewBox="0 0 60 60" width="42" height="42">
@@ -125,7 +128,7 @@ export default function Slide12() {
                 <path d="M12 48 L 48 12" stroke="#e2685a" strokeWidth="5" strokeLinecap="round" />
               </svg>
             </div>
-            <h3 style={{ fontSize: "19px", lineHeight: "1.1" }}>The “antialgorithm” skill</h3>
+            <h3 aria-level={2} style={{ fontSize: "19px", lineHeight: "1.1" }}>The “antialgorithm” skill</h3>
           </div>
           {" "}
           <p style={{ fontSize: "15px", lineHeight: "1.38", marginTop: "10px" }}>
@@ -140,10 +143,10 @@ export default function Slide12() {
           {" "}
           <div style={{ marginTop: "auto", paddingTop: "7px", fontSize: "13px", color: "var(--muted)", fontStyle: "italic", borderTop: "1.5px dashed #cfc6b3" }}>
             mankidev (2026) ·{" "}
-            <span style={{ fontStyle: "normal", fontWeight: "700", color: "var(--sea-d)" }}>github.com/mankidev/antialgorithm</span>
+            <a className="ext-link" href="https://github.com/mankidev/antialgorithm" target="_blank" rel="noopener noreferrer" style={{ fontStyle: "normal", fontWeight: "700", color: "var(--sea-d)" }}>github.com/mankidev/antialgorithm</a>
           </div>
         </div>
-        <div className="card c-white" style={{ padding: "12px 15px 10px", display: "flex", flexDirection: "column", boxShadow: "4px 5px 0 var(--ink)" }}>
+        <div className="card c-white" tabIndex={0} style={{ padding: "12px 15px 10px", display: "flex", flexDirection: "column", boxShadow: "4px 5px 0 var(--ink)" }}>
           <div style={{ display: "flex", gap: "11px", alignItems: "center" }}>
             <div style={{ width: "52px", height: "52px", borderRadius: "14px", background: "var(--belly)", border: "2.5px solid var(--ink)", flex: "none", display: "grid", placeItems: "center" }}>
               <svg viewBox="0 0 60 60" width="42" height="42">
@@ -152,7 +155,7 @@ export default function Slide12() {
                 <circle cx="30" cy="44" r="4" fill="#1f3347" />
               </svg>
             </div>
-            <h3 style={{ fontSize: "19px", lineHeight: "1.1" }}>Novelty index</h3>
+            <h3 aria-level={2} style={{ fontSize: "19px", lineHeight: "1.1" }}>Novelty index</h3>
           </div>
           {" "}
           <p style={{ fontSize: "15px", lineHeight: "1.38", marginTop: "10px" }}>
@@ -167,7 +170,7 @@ export default function Slide12() {
           {" "}
           <div style={{ marginTop: "auto", paddingTop: "7px", fontSize: "13px", color: "var(--muted)", fontStyle: "italic", borderTop: "1.5px dashed #cfc6b3" }}>Our own measure; see report Table 2</div>
         </div>
-      </div>
+      </ConceptGrid>
       {" "}
       <div className="foot">
         <span>

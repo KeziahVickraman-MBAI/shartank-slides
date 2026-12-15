@@ -1,3 +1,4 @@
+/** 03 · Meet our seller: the six structure steps light up in sequence when the slide opens. */
 export default function Slide05() {
   return (
     <section className="slide">
@@ -58,7 +59,7 @@ export default function Slide05() {
             </svg>
           </div>
           {" "}
-          <h3 style={{ fontSize: "20px", lineHeight: "1.15", marginTop: "6px" }}>A small e-commerce owner of AI gadgets</h3>
+          <h3 aria-level={2} style={{ fontSize: "20px", lineHeight: "1.15", marginTop: "6px" }}>A small e-commerce owner of AI gadgets</h3>
           {" "}
           <p className="mini">Sells AI transcribers, VR headsets and smart glasses, and needs new products to keep her store growing.</p>
           {" "}
@@ -91,17 +92,17 @@ export default function Slide05() {
             <div className="lbl">So we gave creativity a structure</div>
             {" "}
             <div className="flowrow" style={{ marginTop: "6px", flexWrap: "wrap" }}>
-              <span className="step c-aqua">Define</span>
-              <span className="arrow">→</span>
-              <span className="step c-aqua">Play</span>
-              <span className="arrow">→</span>
-              <span className="step c-aqua">Ideate</span>
-              <span className="arrow">→</span>
-              <span className="step c-sea">Prototype</span>
-              <span className="arrow">→</span>
-              <span className="step c-blush">Evaluate</span>
-              <span className="arrow">→</span>
-              <span className="step c-gold">Plan</span>
+              <span className="step c-aqua a-light" style={{ "--i": 0 }}>Define</span>
+              <span className="arrow a-arrow" style={{ "--i": 0 }}>→</span>
+              <span className="step c-aqua a-light" style={{ "--i": 1 }}>Play</span>
+              <span className="arrow a-arrow" style={{ "--i": 1 }}>→</span>
+              <span className="step c-aqua a-light" style={{ "--i": 2 }}>Ideate</span>
+              <span className="arrow a-arrow" style={{ "--i": 2 }}>→</span>
+              <span className="step c-sea a-light" style={{ "--i": 3 }}>Prototype</span>
+              <span className="arrow a-arrow" style={{ "--i": 3 }}>→</span>
+              <span className="step c-blush a-light" style={{ "--i": 4 }}>Evaluate</span>
+              <span className="arrow a-arrow" style={{ "--i": 4 }}>→</span>
+              <span className="step c-gold a-light" style={{ "--i": 5 }}>Plan</span>
             </div>
             {" "}
             <p className="hand" style={{ fontSize: "20px", color: "var(--coral)", marginTop: "6px" }}>borrowed from Shark Tank: pitch, get judged, improve</p>

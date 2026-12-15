@@ -1,36 +1,74 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Synthetic Shark Tank: interactive deck
 
-## Getting Started
+Class presentation for **MGMT6114 Creative Idea Generation with AI**, packaged as an interactive web deck.
+It is the same 15 slides as `reference/deck.html` and `reference/reference.pdf`, with the same wording, order, colours, fonts and artwork. Only navigation and a few interactive touches were added.
 
-First, run the development server:
+Built with Next.js (App Router) and TypeScript as a fully static export. There is no backend.
+
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm i && npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. To try the production build instead, run `npm run build && npm start`, which serves `./out`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploy
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+vercel --prod
+```
 
-## Learn More
+No configuration is needed. Vercel detects Next.js, runs `next build` and serves the static export. If you don't have the CLI yet, install it with `npm i -g vercel`. The first run asks you to log in and link the project.
 
-To learn more about Next.js, take a look at the following resources:
+## Presenting
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Action | Keys / control |
+| --- | --- |
+| Next / previous | `→` `←`, `PageDown` `PageUp`, `Space` (`Shift+Space` goes back), swipe on touch screens, ◀ ▶ in the footer |
+| Cover | `Home` or **⤒ Start** |
+| Last slide (A5) | `End` |
+| Appendix A1 | `A` or **Appendix →** |
+| Full screen | `F` or **Full screen** (`Esc` to leave) |
+| Print / PDF | **Print / PDF**: one 1280×720 landscape page per slide, animations in their final state |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Link to a slide:** every slide has its own URL hash, `#1` to `#15`. For example, `/#6` is The process. Refreshing keeps you on the current slide.
+- **Clickable navigation:** every line of the Contents slide is clickable. The Thank-you line jumps to A1 and the Conclusion note jumps to A4. Each appendix slide has "← Back to the presentation", which returns to the last main slide you visited.
+- **Animations:** each one plays when its slide opens. Slides 02 (Inside each diamond) and 04 (The process) have a **↻ Replay** button.
+- **Reduced motion:** with *prefers-reduced-motion* turned on, every slide appears in its final state with no motion.
 
-## Deploy on Vercel
+## Project layout
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+app/
+  deck.css         Slide design: copied verbatim from reference/deck.html (do not edit)
+  globals.css      Deck shell: stage scaling, controls, transitions, interactions, print
+  layout.tsx, page.tsx
+components/
+  deck/            Deck controller (navigation, URL hash, keys, scaling, full screen)
+  slides/          Slide01.tsx … Slide15.tsx, one component per slide, plus shared bits
+public/            fonts/ (Fraunces, Figtree, Caveat) and assets/ (Shark images)
+reference/         Original deck.html and the reference PDF (the source of truth)
+scripts/           Porting and QA scripts (below)
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Each slide is a fixed 1280×720 stage. It is scaled to fit the window and letterboxed, so it keeps its aspect ratio on a projector, a laptop or a phone.
+
+## Quality checks
+
+The slide components were generated from `reference/deck.html` by `scripts/convert.mjs` and then had the interactions added by hand. To re-run the checks, build first, then:
+
+```bash
+npm run build
+npm run qa:serve            # in a second terminal: serves ./out on :4310
+npm run qa:baseline         # once: screenshots the original deck.html
+npm run qa
+```
+
+`npm run qa` runs these checks:
+
+1. **Pixel diff:** each slide is compared against the original `deck.html` at 1:1 scale, in its final state (`qa/diff-app/`).
+2. **Wording:** each slide's text must be identical to the original.
+3. **Interactions:** keys, footer bar, URL hash and refresh, links, every interactive touch, and printing to a 15-page PDF.
+4. **Layout audit:** checks for text that overflows or leaves its card. It runs on both the original and the app, so the two can be compared.
+5. **Accessibility:** axe-core on all 15 slides.

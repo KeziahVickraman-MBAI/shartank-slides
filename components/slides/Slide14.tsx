@@ -1,4 +1,25 @@
+"use client";
+
+import { useState } from "react";
+
+/** Appendix A4 · the full comparison: click a column heading to highlight that column. */
 export default function Slide14() {
+  const [col, setCol] = useState<number | null>(null);
+  const toggle = (k: number) => setCol((c) => (c === k ? null : k));
+  const heading = (k: number, name: string) => ({
+    role: "button",
+    tabIndex: 0,
+    "aria-pressed": col === k,
+    "aria-label": `${name}: ${col === k ? "remove highlight" : "highlight this column"}`,
+    onClick: () => toggle(k),
+    onKeyDown: (e: React.KeyboardEvent) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggle(k);
+      }
+      if (e.key === "Escape") setCol(null);
+    },
+  });
   return (
     <section className="slide">
       <div className="tag">
@@ -30,11 +51,11 @@ export default function Slide14() {
         {" "}The platform’s index only scores ideas made inside it, so we also judged all three approaches ourselves.
       </div>
       {" "}
-      <div style={{ display: "grid", gridTemplateColumns: "150px 1fr 1fr 1fr", gap: "8px 8px" }}>
+      <div className="cmp" data-col={col ?? undefined} style={{ display: "grid", gridTemplateColumns: "150px 1fr 1fr 1fr", gap: "8px 8px" }}>
         <div />
-        <div style={{ border: "2.5px solid var(--ink)", borderRadius: "10px", background: "#fff1d6", textAlign: "center", display: "flex", alignItems: "center", justifyContent: "center", lineHeight: "1.15", fontFamily: "Fraunces", fontWeight: "800", fontSize: "19px", padding: "3px 0" }}>Human only</div>
-        <div style={{ border: "2.5px solid var(--ink)", borderRadius: "10px", background: "#e6e4f4", textAlign: "center", display: "flex", alignItems: "center", justifyContent: "center", lineHeight: "1.15", fontFamily: "Fraunces", fontWeight: "800", fontSize: "19px", padding: "3px 0" }}>Human + AI chat</div>
-        <div style={{ border: "2.5px solid var(--ink)", borderRadius: "10px", background: "#9edbd5", textAlign: "center", display: "flex", alignItems: "center", justifyContent: "center", lineHeight: "1.15", fontFamily: "Fraunces", fontWeight: "800", fontSize: "19px", padding: "3px 0" }}>Synthetic Shark Tank</div>
+        <div {...heading(1, "Human only")} style={{ border: "2.5px solid var(--ink)", borderRadius: "10px", background: "#fff1d6", textAlign: "center", display: "flex", alignItems: "center", justifyContent: "center", lineHeight: "1.15", fontFamily: "Fraunces", fontWeight: "800", fontSize: "19px", padding: "3px 0" }}>Human only</div>
+        <div {...heading(2, "Human + AI chat")} style={{ border: "2.5px solid var(--ink)", borderRadius: "10px", background: "#e6e4f4", textAlign: "center", display: "flex", alignItems: "center", justifyContent: "center", lineHeight: "1.15", fontFamily: "Fraunces", fontWeight: "800", fontSize: "19px", padding: "3px 0" }}>Human + AI chat</div>
+        <div {...heading(3, "Synthetic Shark Tank")} style={{ border: "2.5px solid var(--ink)", borderRadius: "10px", background: "#9edbd5", textAlign: "center", display: "flex", alignItems: "center", justifyContent: "center", lineHeight: "1.15", fontFamily: "Fraunces", fontWeight: "800", fontSize: "19px", padding: "3px 0" }}>Synthetic Shark Tank</div>
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "center" }}>
           <b style={{ fontSize: "13px", letterSpacing: "1.2px", color: "#3f86c4" }}>NOVELTY · BY INDEX</b>
           <span style={{ fontSize: "11.5px", color: "var(--muted)" }}>0–100: distance from plain AI’s answer</span>

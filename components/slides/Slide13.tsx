@@ -1,3 +1,6 @@
+import ConceptGrid from "./ConceptGrid";
+
+/** Appendix concept cards: click a card for a focus state; source links open in a new tab. */
 export default function Slide13() {
   return (
     <section className="slide">
@@ -12,8 +15,8 @@ export default function Slide13() {
         <em>judged and built</em>
       </h1>
       {" "}
-      <div className="grid" style={{ gridTemplateColumns: "repeat(3,1fr)", gridAutoRows: "1fr", gap: "18px 20px", marginTop: "16px", height: "500px" }}>
-        <div className="card c-white" style={{ padding: "12px 15px 10px", display: "flex", flexDirection: "column", boxShadow: "4px 5px 0 var(--ink)" }}>
+      <ConceptGrid style={{ gridTemplateColumns: "repeat(3,1fr)", gridAutoRows: "1fr", gap: "18px 20px", marginTop: "16px", height: "500px" }}>
+        <div className="card c-white" tabIndex={0} style={{ padding: "12px 15px 10px", display: "flex", flexDirection: "column", boxShadow: "4px 5px 0 var(--ink)" }}>
           <div style={{ display: "flex", gap: "11px", alignItems: "center" }}>
             <div style={{ width: "52px", height: "52px", borderRadius: "14px", background: "var(--aqua)", border: "2.5px solid var(--ink)", flex: "none", display: "grid", placeItems: "center" }}>
               <svg viewBox="0 0 60 60" width="42" height="42">
@@ -22,7 +25,7 @@ export default function Slide13() {
                 <circle cx="30" cy="38" r="13" fill="#f7b8b8" fillOpacity=".85" stroke="#1f3347" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
               </svg>
             </div>
-            <h3 style={{ fontSize: "19px", lineHeight: "1.1" }}>Desirability, Viability, Feasibility</h3>
+            <h3 aria-level={2} style={{ fontSize: "19px", lineHeight: "1.1" }}>Desirability, Viability, Feasibility</h3>
           </div>
           {" "}
           <p style={{ fontSize: "15px", lineHeight: "1.38", marginTop: "10px" }}>
@@ -37,7 +40,7 @@ export default function Slide13() {
           {" "}
           <div style={{ marginTop: "auto", paddingTop: "7px", fontSize: "13px", color: "var(--muted)", fontStyle: "italic", borderTop: "1.5px dashed #cfc6b3" }}>IDEO; Brown (2009)</div>
         </div>
-        <div className="card c-white" style={{ padding: "12px 15px 10px", display: "flex", flexDirection: "column", boxShadow: "4px 5px 0 var(--ink)" }}>
+        <div className="card c-white" tabIndex={0} style={{ padding: "12px 15px 10px", display: "flex", flexDirection: "column", boxShadow: "4px 5px 0 var(--ink)" }}>
           <div style={{ display: "flex", gap: "11px", alignItems: "center" }}>
             <div style={{ width: "52px", height: "52px", borderRadius: "14px", background: "var(--sea)", border: "2.5px solid var(--ink)", flex: "none", display: "grid", placeItems: "center" }}>
               <svg viewBox="0 0 60 60" width="42" height="42">
@@ -46,7 +49,7 @@ export default function Slide13() {
                 <rect x="40" y="22" width="11" height="30" rx="3" fill="#f2c14e" stroke="#1f3347" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
               </svg>
             </div>
-            <h3 style={{ fontSize: "19px", lineHeight: "1.1" }}>Usability, practicality, aesthetics</h3>
+            <h3 aria-level={2} style={{ fontSize: "19px", lineHeight: "1.1" }}>Usability, practicality, aesthetics</h3>
           </div>
           {" "}
           <p style={{ fontSize: "15px", lineHeight: "1.38", marginTop: "10px" }}>
@@ -61,7 +64,7 @@ export default function Slide13() {
           {" "}
           <div style={{ marginTop: "auto", paddingTop: "7px", fontSize: "13px", color: "var(--muted)", fontStyle: "italic", borderTop: "1.5px dashed #cfc6b3" }}>Norman (2004); MGMT6114 Lecture 8</div>
         </div>
-        <div className="card c-white" style={{ padding: "12px 15px 10px", display: "flex", flexDirection: "column", boxShadow: "4px 5px 0 var(--ink)" }}>
+        <div className="card c-white" tabIndex={0} style={{ padding: "12px 15px 10px", display: "flex", flexDirection: "column", boxShadow: "4px 5px 0 var(--ink)" }}>
           <div style={{ display: "flex", gap: "11px", alignItems: "center" }}>
             <div style={{ width: "52px", height: "52px", borderRadius: "14px", background: "var(--blush)", border: "2.5px solid var(--ink)", flex: "none", display: "grid", placeItems: "center" }}>
               <svg viewBox="0 0 60 60" width="42" height="42">
@@ -69,7 +72,7 @@ export default function Slide13() {
                 <path d="M4 48 Q 12 43 20 48 T 36 48 T 52 48 T 60 48" fill="none" stroke="#1f3347" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
               </svg>
             </div>
-            <h3 style={{ fontSize: "19px", lineHeight: "1.1" }}>Shark personas</h3>
+            <h3 aria-level={2} style={{ fontSize: "19px", lineHeight: "1.1" }}>Shark personas</h3>
           </div>
           {" "}
           <p style={{ fontSize: "15px", lineHeight: "1.38", marginTop: "10px" }}>
@@ -84,7 +87,7 @@ export default function Slide13() {
           {" "}
           <div style={{ marginTop: "auto", paddingTop: "7px", fontSize: "13px", color: "var(--muted)", fontStyle: "italic", borderTop: "1.5px dashed #cfc6b3" }}>Our own build: 85 pitch decisions, 47 rules</div>
         </div>
-        <div className="card c-white" style={{ padding: "12px 15px 10px", display: "flex", flexDirection: "column", boxShadow: "4px 5px 0 var(--ink)" }}>
+        <div className="card c-white" tabIndex={0} style={{ padding: "12px 15px 10px", display: "flex", flexDirection: "column", boxShadow: "4px 5px 0 var(--ink)" }}>
           <div style={{ display: "flex", gap: "11px", alignItems: "center" }}>
             <div style={{ width: "52px", height: "52px", borderRadius: "14px", background: "var(--mint)", border: "2.5px solid var(--ink)", flex: "none", display: "grid", placeItems: "center" }}>
               <svg viewBox="0 0 60 60" width="42" height="42">
@@ -95,7 +98,7 @@ export default function Slide13() {
                 <circle cx="50" cy="38" r="5" fill="#bfe6c4" stroke="#1f3347" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
               </svg>
             </div>
-            <h3 style={{ fontSize: "19px", lineHeight: "1.1" }}>Launch plan with gates</h3>
+            <h3 aria-level={2} style={{ fontSize: "19px", lineHeight: "1.1" }}>Launch plan with gates</h3>
           </div>
           {" "}
           <p style={{ fontSize: "15px", lineHeight: "1.38", marginTop: "10px" }}>
@@ -110,10 +113,10 @@ export default function Slide13() {
           {" "}
           <div style={{ marginTop: "auto", paddingTop: "7px", fontSize: "13px", color: "var(--muted)", fontStyle: "italic", borderTop: "1.5px dashed #cfc6b3" }}>
             Archify (tt-a1i, 2026) ·{" "}
-            <span style={{ fontStyle: "normal", fontWeight: "700", color: "var(--sea-d)" }}>github.com/tt-a1i/archify</span>
+            <a className="ext-link" href="https://github.com/tt-a1i/archify" target="_blank" rel="noopener noreferrer" style={{ fontStyle: "normal", fontWeight: "700", color: "var(--sea-d)" }}>github.com/tt-a1i/archify</a>
           </div>
         </div>
-        <div className="card c-white" style={{ padding: "12px 15px 10px", display: "flex", flexDirection: "column", boxShadow: "4px 5px 0 var(--ink)" }}>
+        <div className="card c-white" tabIndex={0} style={{ padding: "12px 15px 10px", display: "flex", flexDirection: "column", boxShadow: "4px 5px 0 var(--ink)" }}>
           <div style={{ display: "flex", gap: "11px", alignItems: "center" }}>
             <div style={{ width: "52px", height: "52px", borderRadius: "14px", background: "var(--gold)", border: "2.5px solid var(--ink)", flex: "none", display: "grid", placeItems: "center" }}>
               <svg viewBox="0 0 60 60" width="42" height="42">
@@ -122,7 +125,7 @@ export default function Slide13() {
                 <rect x="30" y="12" width="14" height="26" fill="#f2c14e" opacity=".6" />
               </svg>
             </div>
-            <h3 style={{ fontSize: "19px", lineHeight: "1.1" }}>Business Model Canvas</h3>
+            <h3 aria-level={2} style={{ fontSize: "19px", lineHeight: "1.1" }}>Business Model Canvas</h3>
           </div>
           {" "}
           <p style={{ fontSize: "15px", lineHeight: "1.38", marginTop: "10px" }}>
@@ -137,7 +140,7 @@ export default function Slide13() {
           {" "}
           <div style={{ marginTop: "auto", paddingTop: "7px", fontSize: "13px", color: "var(--muted)", fontStyle: "italic", borderTop: "1.5px dashed #cfc6b3" }}>MGMT6114 Lesson 7, business models</div>
         </div>
-        <div className="card c-white" style={{ padding: "12px 15px 10px", display: "flex", flexDirection: "column", boxShadow: "4px 5px 0 var(--ink)" }}>
+        <div className="card c-white" tabIndex={0} style={{ padding: "12px 15px 10px", display: "flex", flexDirection: "column", boxShadow: "4px 5px 0 var(--ink)" }}>
           <div style={{ display: "flex", gap: "11px", alignItems: "center" }}>
             <div style={{ width: "52px", height: "52px", borderRadius: "14px", background: "var(--sea)", border: "2.5px solid var(--ink)", flex: "none", display: "grid", placeItems: "center" }}>
               <svg viewBox="0 0 60 60" width="42" height="42">
@@ -145,7 +148,7 @@ export default function Slide13() {
                 <path d="M8 20 L 30 32 L 52 20 M30 32 V 54" fill="none" stroke="#1f3347" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
               </svg>
             </div>
-            <h3 style={{ fontSize: "19px", lineHeight: "1.1" }}>3D printing files</h3>
+            <h3 aria-level={2} style={{ fontSize: "19px", lineHeight: "1.1" }}>3D printing files</h3>
           </div>
           {" "}
           <p style={{ fontSize: "15px", lineHeight: "1.38", marginTop: "10px" }}>
@@ -160,10 +163,10 @@ export default function Slide13() {
           {" "}
           <div style={{ marginTop: "auto", paddingTop: "7px", fontSize: "13px", color: "var(--muted)", fontStyle: "italic", borderTop: "1.5px dashed #cfc6b3" }}>
             OpenSCAD (n.d.) ·{" "}
-            <span style={{ fontStyle: "normal", fontWeight: "700", color: "var(--sea-d)" }}>openscad.org</span>
+            <a className="ext-link" href="https://openscad.org" target="_blank" rel="noopener noreferrer" style={{ fontStyle: "normal", fontWeight: "700", color: "var(--sea-d)" }}>openscad.org</a>
           </div>
         </div>
-      </div>
+      </ConceptGrid>
       {" "}
       <div className="foot">
         <span>

@@ -14,7 +14,9 @@ export default function Slide10() {
       {" "}
       <p className="sub" style={{ fontSize: "26px", color: "var(--ink)", maxWidth: "560px", position: "relative", zIndex: "2" }}>The Sharks are ready for your questions.</p>
       {" "}
-      <p className="hand" style={{ fontSize: "26px", marginTop: "14px", position: "relative", zIndex: "2", color: "var(--sea-d)" }}>want to swim deeper? the appendix is right after this →</p>
+      <p className="hand" style={{ fontSize: "26px", marginTop: "14px", position: "relative", zIndex: "2", color: "var(--sea-d)" }}>
+        <a className="deck-link" href="#11">want to swim deeper? the appendix is right after this →</a>
+      </p>
       {" "}
       <div className="hand" style={{ position: "absolute", left: "1010px", top: "70px", fontSize: "32px", zIndex: "3", transform: "rotate(-6deg)", color: "var(--coral)" }}>ask us anything!</div>
       {" "}

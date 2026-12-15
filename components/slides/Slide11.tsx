@@ -1,3 +1,6 @@
+import ConceptGrid from "./ConceptGrid";
+
+/** Appendix concept cards: click a card for a focus state; source links open in a new tab. */
 export default function Slide11() {
   return (
     <section className="slide">
@@ -12,8 +15,8 @@ export default function Slide11() {
         <em>start</em>
       </h1>
       {" "}
-      <div className="grid" style={{ gridTemplateColumns: "repeat(3,1fr)", gridAutoRows: "1fr", gap: "18px 20px", marginTop: "16px", height: "500px" }}>
-        <div className="card c-white" style={{ padding: "12px 15px 10px", display: "flex", flexDirection: "column", boxShadow: "4px 5px 0 var(--ink)" }}>
+      <ConceptGrid style={{ gridTemplateColumns: "repeat(3,1fr)", gridAutoRows: "1fr", gap: "18px 20px", marginTop: "16px", height: "500px" }}>
+        <div className="card c-white" tabIndex={0} style={{ padding: "12px 15px 10px", display: "flex", flexDirection: "column", boxShadow: "4px 5px 0 var(--ink)" }}>
           <div style={{ display: "flex", gap: "11px", alignItems: "center" }}>
             <div style={{ width: "52px", height: "52px", borderRadius: "14px", background: "var(--aqua)", border: "2.5px solid var(--ink)", flex: "none", display: "grid", placeItems: "center" }}>
               <svg viewBox="0 0 60 60" width="42" height="42">
@@ -21,7 +24,7 @@ export default function Slide11() {
                 <polygon points="30,30 43,14 56,30 43,46" fill="#a9d2f0" stroke="#1f3347" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
               </svg>
             </div>
-            <h3 style={{ fontSize: "19px", lineHeight: "1.1" }}>Double Diamond</h3>
+            <h3 aria-level={2} style={{ fontSize: "19px", lineHeight: "1.1" }}>Double Diamond</h3>
           </div>
           {" "}
           <p style={{ fontSize: "15px", lineHeight: "1.38", marginTop: "10px" }}>
@@ -36,7 +39,7 @@ export default function Slide11() {
           {" "}
           <div style={{ marginTop: "auto", paddingTop: "7px", fontSize: "13px", color: "var(--muted)", fontStyle: "italic", borderTop: "1.5px dashed #cfc6b3" }}>Design Council (2005)</div>
         </div>
-        <div className="card c-white" style={{ padding: "12px 15px 10px", display: "flex", flexDirection: "column", boxShadow: "4px 5px 0 var(--ink)" }}>
+        <div className="card c-white" tabIndex={0} style={{ padding: "12px 15px 10px", display: "flex", flexDirection: "column", boxShadow: "4px 5px 0 var(--ink)" }}>
           <div style={{ display: "flex", gap: "11px", alignItems: "center" }}>
             <div style={{ width: "52px", height: "52px", borderRadius: "14px", background: "var(--belly)", border: "2.5px solid var(--ink)", flex: "none", display: "grid", placeItems: "center" }}>
               <svg viewBox="0 0 60 60" width="42" height="42">
@@ -48,7 +51,7 @@ export default function Slide11() {
                 <circle cx="10.982879029511064" cy="23.807334177126137" r="5" fill="#f2c14e" stroke="#1f3347" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
               </svg>
             </div>
-            <h3 style={{ fontSize: "19px", lineHeight: "1.1" }}>Design thinking</h3>
+            <h3 aria-level={2} style={{ fontSize: "19px", lineHeight: "1.1" }}>Design thinking</h3>
           </div>
           {" "}
           <p style={{ fontSize: "15px", lineHeight: "1.38", marginTop: "10px" }}>
@@ -66,7 +69,7 @@ export default function Slide11() {
             <i>Change by Design</i>
           </div>
         </div>
-        <div className="card c-white" style={{ padding: "12px 15px 10px", display: "flex", flexDirection: "column", boxShadow: "4px 5px 0 var(--ink)" }}>
+        <div className="card c-white" tabIndex={0} style={{ padding: "12px 15px 10px", display: "flex", flexDirection: "column", boxShadow: "4px 5px 0 var(--ink)" }}>
           <div style={{ display: "flex", gap: "11px", alignItems: "center" }}>
             <div style={{ width: "52px", height: "52px", borderRadius: "14px", background: "var(--blush)", border: "2.5px solid var(--ink)", flex: "none", display: "grid", placeItems: "center" }}>
               <svg viewBox="0 0 60 60" width="42" height="42">
@@ -78,7 +81,7 @@ export default function Slide11() {
                 <circle cx="21" cy="39" r="3.5" fill="#1f3347" />
               </svg>
             </div>
-            <h3 style={{ fontSize: "19px", lineHeight: "1.1" }}>Play, the “technology of foolishness”</h3>
+            <h3 aria-level={2} style={{ fontSize: "19px", lineHeight: "1.1" }}>Play, the “technology of foolishness”</h3>
           </div>
           {" "}
           <p style={{ fontSize: "15px", lineHeight: "1.38", marginTop: "10px" }}>
@@ -93,7 +96,7 @@ export default function Slide11() {
           {" "}
           <div style={{ marginTop: "auto", paddingTop: "7px", fontSize: "13px", color: "var(--muted)", fontStyle: "italic", borderTop: "1.5px dashed #cfc6b3" }}>March (1971/1988); Mainemelis & Ronson (2006)</div>
         </div>
-        <div className="card c-white" style={{ padding: "12px 15px 10px", display: "flex", flexDirection: "column", boxShadow: "4px 5px 0 var(--ink)" }}>
+        <div className="card c-white" tabIndex={0} style={{ padding: "12px 15px 10px", display: "flex", flexDirection: "column", boxShadow: "4px 5px 0 var(--ink)" }}>
           <div style={{ display: "flex", gap: "11px", alignItems: "center" }}>
             <div style={{ width: "52px", height: "52px", borderRadius: "14px", background: "var(--gold)", border: "2.5px solid var(--ink)", flex: "none", display: "grid", placeItems: "center" }}>
               <svg viewBox="0 0 60 60" width="42" height="42">
@@ -103,7 +106,7 @@ export default function Slide11() {
                 <path d="M14 47 Q 32 50 50 56" fill="none" stroke="#1f3347" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" strokeDasharray="4 4" />
               </svg>
             </div>
-            <h3 style={{ fontSize: "19px", lineHeight: "1.1" }}>Three kinds of creativity</h3>
+            <h3 aria-level={2} style={{ fontSize: "19px", lineHeight: "1.1" }}>Three kinds of creativity</h3>
           </div>
           {" "}
           <p style={{ fontSize: "15px", lineHeight: "1.38", marginTop: "10px" }}>
@@ -118,7 +121,7 @@ export default function Slide11() {
           {" "}
           <div style={{ marginTop: "auto", paddingTop: "7px", fontSize: "13px", color: "var(--muted)", fontStyle: "italic", borderTop: "1.5px dashed #cfc6b3" }}>Boden (2010)</div>
         </div>
-        <div className="card c-white" style={{ padding: "12px 15px 10px", display: "flex", flexDirection: "column", boxShadow: "4px 5px 0 var(--ink)" }}>
+        <div className="card c-white" tabIndex={0} style={{ padding: "12px 15px 10px", display: "flex", flexDirection: "column", boxShadow: "4px 5px 0 var(--ink)" }}>
           <div style={{ display: "flex", gap: "11px", alignItems: "center" }}>
             <div style={{ width: "52px", height: "52px", borderRadius: "14px", background: "var(--lav)", border: "2.5px solid var(--ink)", flex: "none", display: "grid", placeItems: "center" }}>
               <svg viewBox="0 0 60 60" width="42" height="42">
@@ -127,7 +130,7 @@ export default function Slide11() {
                 <circle cx="30" cy="12" r="3.5" fill="#e2685a" />
               </svg>
             </div>
-            <h3 style={{ fontSize: "19px", lineHeight: "1.1" }}>Regression to the mean</h3>
+            <h3 aria-level={2} style={{ fontSize: "19px", lineHeight: "1.1" }}>Regression to the mean</h3>
           </div>
           {" "}
           <p style={{ fontSize: "15px", lineHeight: "1.38", marginTop: "10px" }}>
@@ -142,7 +145,7 @@ export default function Slide11() {
           {" "}
           <div style={{ marginTop: "auto", paddingTop: "7px", fontSize: "13px", color: "var(--muted)", fontStyle: "italic", borderTop: "1.5px dashed #cfc6b3" }}>Meincke, Nave & Terwiesch (2025); Doshi & Hauser (2024)</div>
         </div>
-        <div className="card c-white" style={{ padding: "12px 15px 10px", display: "flex", flexDirection: "column", boxShadow: "4px 5px 0 var(--ink)" }}>
+        <div className="card c-white" tabIndex={0} style={{ padding: "12px 15px 10px", display: "flex", flexDirection: "column", boxShadow: "4px 5px 0 var(--ink)" }}>
           <div style={{ display: "flex", gap: "11px", alignItems: "center" }}>
             <div style={{ width: "52px", height: "52px", borderRadius: "14px", background: "var(--gold)", border: "2.5px solid var(--ink)", flex: "none", display: "grid", placeItems: "center" }}>
               <svg viewBox="0 0 60 60" width="42" height="42">
@@ -150,7 +153,7 @@ export default function Slide11() {
                 <path d="M30 18 l4 9 10 1 -8 6 3 10 -9 -6 -9 6 3 -10 -8 -6 10 -1z" fill="#f2c14e" stroke="#1f3347" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
               </svg>
             </div>
-            <h3 style={{ fontSize: "19px", lineHeight: "1.1" }}>Wild-card prompts</h3>
+            <h3 aria-level={2} style={{ fontSize: "19px", lineHeight: "1.1" }}>Wild-card prompts</h3>
           </div>
           {" "}
           <p style={{ fontSize: "15px", lineHeight: "1.38", marginTop: "10px" }}>
@@ -165,7 +168,7 @@ export default function Slide11() {
           {" "}
           <div style={{ marginTop: "auto", paddingTop: "7px", fontSize: "13px", color: "var(--muted)", fontStyle: "italic", borderTop: "1.5px dashed #cfc6b3" }}>Battle & Gollapudi (2024)</div>
         </div>
-      </div>
+      </ConceptGrid>
       {" "}
       <div className="foot">
         <span>

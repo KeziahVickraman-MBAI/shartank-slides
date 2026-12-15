@@ -36,7 +36,9 @@ export default function Slide08() {
         <span className="step c-gold">Plan</span>
       </div>
       {" "}
-      <div style={{ position: "absolute", left: "72px", top: "540px", zIndex: "2", fontFamily: "Fraunces", fontWeight: "800", fontSize: "26px" }}>syntheticsharktank.vercel.app</div>
+      <div style={{ position: "absolute", left: "72px", top: "540px", zIndex: "2", fontFamily: "Fraunces", fontWeight: "800", fontSize: "26px" }}>
+        <a className="deck-link" href="https://syntheticsharktank.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="syntheticsharktank.vercel.app (opens the live platform in a new tab)">syntheticsharktank.vercel.app</a>
+      </div>
       {" "}
       <div style={{ position: "absolute", left: "900px", top: "520px", zIndex: "2" }}>
         <SnarksFin width="110" style={{ display: "block" }} />

@@ -1,5 +1,42 @@
-import SnarksFin from './SnarksFin';
+"use client";
 
+import { useState } from "react";
+import SnarksFin from "./SnarksFin";
+
+type SharkProps = { name: string; lens: string; investor: string; reason: string; children: React.ReactNode };
+
+/** A Shark entry: looks exactly like the original; click flips it to show its one-line reason. */
+function SharkCard({ name, lens, investor, reason, children }: SharkProps) {
+  const [flipped, setFlipped] = useState(false);
+  return (
+    <button
+      type="button"
+      className={`flip${flipped ? " flipped" : ""}`}
+      aria-pressed={flipped}
+      onClick={() => setFlipped((f) => !f)}
+    >
+      <span className="flip-inner">
+        <span className="flip-front" style={{ display: "flex", gap: "9px", alignItems: "center" }}>
+          {children}
+          <span style={{ display: "block", fontSize: "14px", lineHeight: "1.3" }}>
+            <b>{name}</b>
+            {` · ${lens}`}
+            <br />
+            <span style={{ fontWeight: "700", color: "var(--sea-d)" }}>{investor}</span>
+            <br />
+            <span style={{ fontSize: "12.5px", color: "var(--muted)" }}>{reason}</span>
+          </span>
+        </span>
+        <span className="flip-back" aria-hidden="true" data-added>
+          <b>{name}</b>
+          <span>{reason}</span>
+        </span>
+      </span>
+    </button>
+  );
+}
+
+/** 05 · Under the hood: click a Shark to flip it; "Our platform" steps lift on hover. */
 export default function Slide07() {
   return (
     <section className="slide">
@@ -42,7 +79,7 @@ export default function Slide07() {
           </b>
           {" "}
           <div style={{ display: "flex", alignItems: "stretch", gap: "8px", flex: "1" }}>
-            <div className="card c-white" style={{ flex: "1 1 0", minWidth: "0", padding: "9px 7px", boxShadow: "3px 4px 0 var(--ink)", borderRadius: "16px", textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center" }}>
+            <div className="card c-white lift" style={{ flex: "1 1 0", minWidth: "0", padding: "9px 7px", boxShadow: "3px 4px 0 var(--ink)", borderRadius: "16px", textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                 <span className="num" style={{ width: "24px", height: "24px", fontSize: "12px" }}>1</span>
                 <div style={{ width: "48px", height: "48px", borderRadius: "13px", background: "var(--belly)", border: "2.5px solid var(--ink)", display: "grid", placeItems: "center" }}>
@@ -57,7 +94,7 @@ export default function Slide07() {
               <div style={{ fontSize: "13px", lineHeight: "1.3", marginTop: "3px" }}>5 answers on the problem</div>
             </div>
             <span style={{ fontWeight: "800", fontSize: "22px", flex: "none", alignSelf: "center" }}>→</span>
-            <div className="card c-white" style={{ flex: "1 1 0", minWidth: "0", padding: "9px 7px", boxShadow: "3px 4px 0 var(--ink)", borderRadius: "16px", textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center" }}>
+            <div className="card c-white lift" style={{ flex: "1 1 0", minWidth: "0", padding: "9px 7px", boxShadow: "3px 4px 0 var(--ink)", borderRadius: "16px", textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                 <span className="num" style={{ width: "24px", height: "24px", fontSize: "12px" }}>2</span>
                 <div style={{ width: "48px", height: "48px", borderRadius: "13px", background: "var(--gold)", border: "2.5px solid var(--ink)", display: "grid", placeItems: "center" }}>
@@ -72,7 +109,7 @@ export default function Slide07() {
               <div style={{ fontSize: "13px", lineHeight: "1.3", marginTop: "3px" }}>a what-if card, before any idea</div>
             </div>
             <span style={{ fontWeight: "800", fontSize: "22px", flex: "none", alignSelf: "center" }}>→</span>
-            <div className="card c-white" style={{ flex: "1 1 0", minWidth: "0", padding: "9px 7px", boxShadow: "3px 4px 0 var(--ink)", borderRadius: "16px", textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center" }}>
+            <div className="card c-white lift" style={{ flex: "1 1 0", minWidth: "0", padding: "9px 7px", boxShadow: "3px 4px 0 var(--ink)", borderRadius: "16px", textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                 <span className="num" style={{ width: "24px", height: "24px", fontSize: "12px" }}>3</span>
                 <div style={{ width: "48px", height: "48px", borderRadius: "13px", background: "var(--aqua)", border: "2.5px solid var(--ink)", display: "grid", placeItems: "center" }}>
@@ -88,7 +125,7 @@ export default function Slide07() {
               <div style={{ fontSize: "13px", lineHeight: "1.3", marginTop: "3px" }}>25 products + class frameworks</div>
             </div>
             <span style={{ fontWeight: "800", fontSize: "22px", flex: "none", alignSelf: "center" }}>→</span>
-            <div className="card c-white" style={{ flex: "1 1 0", minWidth: "0", padding: "9px 7px", boxShadow: "3px 4px 0 var(--ink)", borderRadius: "16px", textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center" }}>
+            <div className="card c-white lift" style={{ flex: "1 1 0", minWidth: "0", padding: "9px 7px", boxShadow: "3px 4px 0 var(--ink)", borderRadius: "16px", textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                 <span className="num" style={{ width: "24px", height: "24px", fontSize: "12px" }}>4</span>
                 <div style={{ width: "48px", height: "48px", borderRadius: "13px", background: "var(--blush)", border: "2.5px solid var(--ink)", display: "grid", placeItems: "center" }}>
@@ -106,7 +143,7 @@ export default function Slide07() {
               <div style={{ fontSize: "13px", lineHeight: "1.3", marginTop: "3px" }}>name the obvious answer, avoid it</div>
             </div>
             <span style={{ fontWeight: "800", fontSize: "22px", flex: "none", alignSelf: "center" }}>→</span>
-            <div className="card c-white" style={{ flex: "2.3 1 0", minWidth: "0", padding: "9px 10px", boxShadow: "3px 4px 0 var(--ink)", borderRadius: "16px", display: "flex", flexDirection: "column" }}>
+            <div className="card c-white lift" style={{ flex: "2.3 1 0", minWidth: "0", padding: "9px 10px", boxShadow: "3px 4px 0 var(--ink)", borderRadius: "16px", display: "flex", flexDirection: "column" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                 <span className="num" style={{ width: "24px", height: "24px", fontSize: "12px" }}>5</span>
                 <div style={{ width: "48px", height: "48px", borderRadius: "13px", background: "var(--mint)", border: "2.5px solid var(--ink)", display: "grid", placeItems: "center" }}>
@@ -134,7 +171,7 @@ export default function Slide07() {
               </div>
             </div>
             <span style={{ fontWeight: "800", fontSize: "22px", flex: "none", alignSelf: "center" }}>→</span>
-            <div className="card c-white" style={{ flex: "1 1 0", minWidth: "0", padding: "9px 7px", boxShadow: "3px 4px 0 var(--ink)", borderRadius: "16px", textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center" }}>
+            <div className="card c-white lift" style={{ flex: "1 1 0", minWidth: "0", padding: "9px 7px", boxShadow: "3px 4px 0 var(--ink)", borderRadius: "16px", textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                 <span className="num" style={{ width: "24px", height: "24px", fontSize: "12px" }}>6</span>
                 <div style={{ width: "48px", height: "48px", borderRadius: "13px", background: "var(--sea)", border: "2.5px solid var(--ink)", display: "grid", placeItems: "center" }}>
@@ -165,50 +202,18 @@ export default function Slide07() {
         </div>
         {" "}
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1.15fr 1fr", gap: "12px", marginTop: "6px", alignItems: "center" }}>
-          <div style={{ display: "flex", gap: "9px", alignItems: "center" }}>
+          <SharkCard name="Parks" lens="retail" investor="Lori Greiner" reason="the “Queen of QVC”: knows what sells on shelves">
             <img src="/assets/parks.png" style={{ width: "58px", flex: "none" }} alt="Parks, the retail Shark" />
-            <div style={{ fontSize: "14px", lineHeight: "1.3" }}>
-              <b>Parks</b>
-              {" "}· retail
-              <br />
-              <span style={{ fontWeight: "700", color: "var(--sea-d)" }}>Lori Greiner</span>
-              <br />
-              <span style={{ fontSize: "12.5px", color: "var(--muted)" }}>the “Queen of QVC”: knows what sells on shelves</span>
-            </div>
-          </div>
-          <div style={{ display: "flex", gap: "9px", alignItems: "center" }}>
+          </SharkCard>
+          <SharkCard name="Bucks" lens="money" investor="Kevin O’Leary" reason="“Mr. Wonderful”: margins, royalties, cash">
             <img src="/assets/bucks.png" style={{ width: "58px", flex: "none" }} alt="Bucks, the money Shark" />
-            <div style={{ fontSize: "14px", lineHeight: "1.3" }}>
-              <b>Bucks</b>
-              {" "}· money
-              <br />
-              <span style={{ fontWeight: "700", color: "var(--sea-d)" }}>Kevin O’Leary</span>
-              <br />
-              <span style={{ fontSize: "12.5px", color: "var(--muted)" }}>“Mr. Wonderful”: margins, royalties, cash</span>
-            </div>
-          </div>
-          <div style={{ display: "flex", gap: "9px", alignItems: "center" }}>
+          </SharkCard>
+          <SharkCard name="Sparks" lens="brand" investor="Barbara Corcoran & Daymond John" reason="built brands people love">
             <img src="/assets/sparks.png" style={{ width: "58px", flex: "none" }} alt="Sparks, the brand Shark" />
-            <div style={{ fontSize: "14px", lineHeight: "1.3" }}>
-              <b>Sparks</b>
-              {" "}· brand
-              <br />
-              <span style={{ fontWeight: "700", color: "var(--sea-d)" }}>Barbara Corcoran & Daymond John</span>
-              <br />
-              <span style={{ fontSize: "12.5px", color: "var(--muted)" }}>built brands people love</span>
-            </div>
-          </div>
-          <div style={{ display: "flex", gap: "9px", alignItems: "center" }}>
+          </SharkCard>
+          <SharkCard name="Snarks" lens="contrarian" investor="Mark Cuban" reason="tech investor who pokes holes in hype">
             <SnarksFin width="56" style={{ display: "block", flex: "none" }} />
-            <div style={{ fontSize: "14px", lineHeight: "1.3" }}>
-              <b>Snarks</b>
-              {" "}· contrarian
-              <br />
-              <span style={{ fontWeight: "700", color: "var(--sea-d)" }}>Mark Cuban</span>
-              <br />
-              <span style={{ fontSize: "12.5px", color: "var(--muted)" }}>tech investor who pokes holes in hype</span>
-            </div>
-          </div>
+          </SharkCard>
         </div>
         {" "}
         <p style={{ fontSize: "15px", marginTop: "6px" }}>

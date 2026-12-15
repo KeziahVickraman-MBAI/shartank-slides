@@ -68,7 +68,9 @@ export default function Slide09() {
             <div style={{ background: "#efede8", border: "3px solid var(--ink)", borderRadius: "10px", padding: "6px 10px", fontSize: "13.5px", lineHeight: "1.3", display: "flex", alignItems: "center", gap: "8px" }}>AI Sharks re-score ideas built on their own advice, so scores can creep up</div>
           </div>
           {" "}
-          <p className="hand" style={{ fontSize: "18px", marginTop: "4px", color: "var(--muted)" }}>ideas produced, variety and developing: in the appendix (A4)</p>
+          <p className="hand" style={{ fontSize: "18px", marginTop: "4px", color: "var(--muted)" }}>
+            <a className="deck-link" href="#14">ideas produced, variety and developing: in the appendix (A4)</a>
+          </p>
         </div>
         {" "}
         <div className="card c-white" style={{ padding: "10px 14px", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>

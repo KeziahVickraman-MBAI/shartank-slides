@@ -1,7 +1,7 @@
 // One-off porting helper: splits reference/deck.html into 15 <section class="slide">
-// blocks and converts each to a TSX component in components/slides/generated/ (then moved to components/slides/ and hand-edited).
+// blocks and converts each to a TSX component in components/slides/generated/.
 // The generated files were then hand-edited (interactions) and moved to components/slides/.
-// Kept for traceability; re-running overwrites only the generated/ folder.
+// Kept for traceability; re-running writes only to the (git-ignored) generated/ folder.
 import fs from 'node:fs';
 import { parse } from 'parse5';
 
@@ -111,6 +111,6 @@ sections.forEach((s, i) => {
   const src =
     (usesFin ? `import SnarksFin from '../SnarksFin';\n\n` : '') +
     `export default function Slide${nn}() {\n  return (\n${jsx}  );\n}\n`;
-  fs.writeFileSync(`components/slides/generated/ (then moved to components/slides/ and hand-edited)Slide${nn}.tsx`, src);
+  fs.writeFileSync(`components/slides/generated/Slide${nn}.tsx`, src);
 });
 console.log('converted', sections.length);
