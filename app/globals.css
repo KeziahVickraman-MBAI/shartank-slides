@@ -49,6 +49,14 @@ body { -webkit-tap-highlight-color: transparent; }
   border-top: 1px solid rgba(255, 250, 241, .08);
 }
 .bar:hover, .bar:has(:focus-visible) { opacity: 1; translate: 0 0; }
+/* Faint "Start" shortcut, bottom centre, sits above the hidden bar; it steps aside once the bar is showing. */
+.quick-start {
+  position: fixed; left: 50%; bottom: 8px; translate: -50% 0; z-index: 31;
+  padding: 3px 10px; border: 1px solid rgba(31, 51, 71, .18); border-radius: 999px; background: transparent;
+  color: var(--ink); font: 600 12px/1.2 Figtree, sans-serif; opacity: .35; cursor: pointer; transition: opacity .15s;
+}
+.quick-start:hover, .quick-start:focus-visible { opacity: 1; }
+.deck:has(.bar:hover, .bar :focus-visible) .quick-start { opacity: 0; pointer-events: none; }
 .bar-group { display: flex; align-items: center; gap: 8px; flex: 1; }
 .bar-center { justify-content: center; }
 .bar-right { justify-content: flex-end; }

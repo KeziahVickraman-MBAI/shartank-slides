@@ -175,6 +175,20 @@ export default function Deck() {
         </div>
       </main>
 
+      {index > 0 && (
+        <button
+          type="button"
+          className="quick-start no-print"
+          onClick={(e) => {
+            if (e.detail > 0) e.currentTarget.blur();
+            navigate(0);
+          }}
+          aria-label="Start (go to the cover)"
+        >
+          <span aria-hidden="true">⤒</span> Start
+        </button>
+      )}
+
       <nav
         className="bar"
         aria-label="Slide controls"
