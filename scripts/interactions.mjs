@@ -55,6 +55,9 @@ ok(await bar('Full screen').isVisible(), '"Full screen" button present');
 await bar('Previous slide').isDisabled().then((d) => ok(d, '◀ disabled on the first slide'));
 const prog = async () => page.evaluate(() => document.querySelector('.progress span').style.width);
 await go(15); ok((await prog()) === '100%', 'progress bar at 100% on slide 15');
+await page.mouse.move(640, 300); await page.waitForTimeout(250);
+await bar('Start: back to the cover').click(); await page.waitForTimeout(100); ok((await slideNo()) === 1, 'faint bottom "Start" shortcut → cover');
+ok((await page.locator('.quick-start').count()) === 0, 'Start shortcut hidden on the cover');
 
 // ---- contents links ----
 await go(2);

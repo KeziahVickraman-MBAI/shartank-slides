@@ -183,7 +183,7 @@ export default function Deck() {
             if (e.detail > 0) e.currentTarget.blur();
             navigate(0);
           }}
-          aria-label="Start (go to the cover)"
+          aria-label="Start: back to the cover"
         >
           <span aria-hidden="true">⤒</span> Start
         </button>
