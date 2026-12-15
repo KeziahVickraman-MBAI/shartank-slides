@@ -196,6 +196,9 @@ export default function Deck() {
         )}
       </button>
 
+      {/* Only the very bottom edge reveals the bar, so the Start shortcut just above it stays reachable. */}
+      <div className="bar-reveal" aria-hidden="true" />
+
       <nav
         className="bar"
         aria-label="Slide controls"

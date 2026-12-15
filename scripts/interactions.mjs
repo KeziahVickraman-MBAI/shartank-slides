@@ -44,10 +44,12 @@ ok((await slideNo()) === 9, 'deep link #9 opens slide 9');
 
 // ---- footer bar ----
 const bar = (label) => page.getByRole('button', { name: label });
-await bar('Next slide').click(); await page.waitForTimeout(100); ok((await slideNo()) === 10, '▶ button');
-await bar('Previous slide').click(); await page.waitForTimeout(100); ok((await slideNo()) === 9, '◀ button');
-await bar('Appendix (go to A1)').click(); await page.waitForTimeout(100); ok((await slideNo()) === 11, '"Appendix →" button → A1');
-await bar('Start (go to the cover)').click(); await page.waitForTimeout(100); ok((await slideNo()) === 1, '"⤒ Start" button → cover');
+// The control bar only appears when the pointer touches the bottom edge of the window.
+const reveal = async () => { await page.mouse.move(720, 897); await page.waitForTimeout(250); };
+await reveal(); await bar('Next slide').click(); await page.waitForTimeout(100); ok((await slideNo()) === 10, '▶ button');
+await reveal(); await bar('Previous slide').click(); await page.waitForTimeout(100); ok((await slideNo()) === 9, '◀ button');
+await reveal(); await bar('Appendix (go to A1)').click(); await page.waitForTimeout(100); ok((await slideNo()) === 11, '"Appendix →" button → A1');
+await reveal(); await bar('Start (go to the cover)').click(); await page.waitForTimeout(100); ok((await slideNo()) === 1, '"⤒ Start" button → cover');
 const visibleCounter = await page.locator('.counter').evaluate((c) => { const x = c.cloneNode(true); x.querySelectorAll('.sr-only').forEach((n) => n.remove()); return x.textContent; });
 ok(visibleCounter === '1 / 15', `counter shows "1 / 15" (got "${visibleCounter}")`);
 ok(await bar('Print / PDF (print or save as PDF)').isVisible(), '"Print / PDF" button present');
@@ -145,10 +147,10 @@ ok(errors.length === 0, `no console/page errors${errors.length ? ': ' + errors.j
 
 // ---- Space after a mouse click turns the page (focus stays on the clicked control) ----
 await go(1);
-await bar('Next slide').click(); await page.waitForTimeout(50);
+await reveal(); await bar('Next slide').click(); await page.waitForTimeout(50);
 await page.keyboard.press('Space'); await page.waitForTimeout(50);
 ok((await slideNo()) === 3, 'Space after clicking ▶ advances (does not re-click the button)');
-await bar('Start (go to the cover)').click(); await page.waitForTimeout(50);
+await reveal(); await bar('Start (go to the cover)').click(); await page.waitForTimeout(50);
 await page.keyboard.press('Space'); await page.waitForTimeout(50);
 ok((await slideNo()) === 2, 'Space after clicking "⤒ Start" advances to slide 2');
 await go(12);

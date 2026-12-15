@@ -48,16 +48,18 @@ body { -webkit-tap-highlight-color: transparent; }
   padding: 0 14px; background: #0f1e2c; color: var(--cream); font-family: Figtree, sans-serif; font-weight: 600; font-size: 14px;
   border-top: 1px solid rgba(255, 250, 241, .08);
 }
-.bar:hover, .bar:has(:focus-visible) { opacity: 1; translate: 0 0; }
+.bar { pointer-events: none; }
+.bar-reveal { position: fixed; left: 0; right: 0; bottom: 0; height: 8px; z-index: 32; }
+.bar-reveal:hover ~ .bar, .bar:hover, .bar:has(:focus-visible) { opacity: 1; translate: 0 0; pointer-events: auto; }
 /* Faint "Start" shortcut, bottom centre, sits above the hidden bar; it steps aside once the bar is showing. */
 .quick-start {
-  position: fixed; left: 50%; bottom: 8px; translate: -50% 0; z-index: 31;
+  position: fixed; left: 50%; bottom: 12px; translate: -50% 0; z-index: 31;
   padding: 3px 10px; border: 1px solid rgba(31, 51, 71, .12); border-radius: 999px; background: transparent;
   color: var(--muted); font: 600 12px/1.2 Figtree, sans-serif; cursor: pointer; transition: color .15s, border-color .15s, opacity .15s;
 }
 /* Same muted grey as the slide footers, so it blends in but stays readable. */
 .quick-start:hover, .quick-start:focus-visible { color: var(--ink); border-color: rgba(31, 51, 71, .45); }
-.deck:has(.bar:hover, .bar :focus-visible) .quick-start { opacity: 0; pointer-events: none; }
+.deck:has(.bar-reveal:hover, .bar:hover, .bar :focus-visible) .quick-start { opacity: 0; pointer-events: none; }
 .bar-group { display: flex; align-items: center; gap: 8px; flex: 1; }
 .bar-center { justify-content: center; }
 .bar-right { justify-content: flex-end; }
@@ -232,7 +234,7 @@ body { -webkit-tap-highlight-color: transparent; }
   html, body { height: auto; overflow: visible; background: #fff; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .deck { position: static; display: block; opacity: 1; }
-  .progress, .bar, .backdrop, .cover-shark-shadow, .no-print, [data-added] { display: none !important; }
+  .progress, .bar, .bar-reveal, .backdrop, .cover-shark-shadow, .no-print, [data-added] { display: none !important; }
   .cover-shark { scale: none !important; }
   .viewport { display: block; overflow: visible; }
   .stage { width: auto !important; height: auto !important; overflow: visible; box-shadow: none; }
