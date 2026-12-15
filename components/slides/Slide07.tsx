@@ -160,17 +160,17 @@ export default function Slide07() {
                 <b style={{ fontFamily: "Fraunces", fontSize: "15px", lineHeight: "1.1", marginLeft: "2px", whiteSpace: "nowrap" }}>Three AIs, not one</b>
               </div>
               {" "}
-              <div style={{ fontSize: "12.5px", lineHeight: "1.3", marginTop: "7px", display: "flex", flexDirection: "column", gap: "5px" }}>
+              <div style={{ fontSize: "12.5px", lineHeight: "1.15", marginTop: "4px", display: "flex", flexDirection: "column", gap: "3px" }}>
                 <div>
                   <span className="chip c-gold" style={{ fontSize: "11.5px", padding: "1px 8px" }}>Claude</span>
-                  {" "}the anchor: keeps ideas on brief
+                  {" "}Sticks closely to the owner’s brief, so ideas stay relevant.
                 </div>
                 {" "}
                 <div>
                   <span className="chip c-mint" style={{ fontSize: "11.5px", padding: "1px 8px" }}>GLM</span>
                   {" "}
                   <span className="chip c-sea" style={{ fontSize: "11.5px", padding: "1px 8px" }}>Kimi</span>
-                  {" "}the top two open-weight models (Z.ai, Moonshot AI). Built by other labs, so their ideas don’t echo Claude’s; set wilder (temp 1.0)
+                  {" "}Two of the best free-to-download models, from different labs (Z.ai and Moonshot AI, both Chinese), so they suggest different ideas. Set to be more creative (temp 1.0).
                 </div>
               </div>
             </div>

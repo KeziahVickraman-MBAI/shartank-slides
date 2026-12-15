@@ -21,6 +21,8 @@ const ref = await page.$$eval('section.slide', (els, f) => els.map((e) => new Fu
 const APPROVED = [
   [6, '(open-source GitHub skill)', '(open-source | skill from GitHub)'],
   [6, 'how far from the plain chatbot', 'how far from the plain chatbot (based on the current corpus of products)'],
+  [6, 'the anchor: keeps ideas on brief', 'Sticks closely to the owner’s brief, so ideas stay relevant.'],
+  [6, 'the top two open-weight models (Z.ai, Moonshot AI). Built by other labs, so their ideas don’t echo Claude’s; set wilder (temp 1.0)', 'Two of the best free-to-download models, from different labs (Z.ai and Moonshot AI, both Chinese), so they suggest different ideas. Set to be more creative (temp 1.0).'],
   [6, ' | Synthetic Shark Tank | · MGMT6114 Creative Idea Generation with AI | 05 / 07', ''], // footer removed
 ];
 for (const [i, from, to] of APPROVED) ref[i] = ref[i].replace(from, to);
