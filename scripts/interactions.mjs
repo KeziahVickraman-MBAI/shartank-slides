@@ -57,7 +57,8 @@ const prog = async () => page.evaluate(() => document.querySelector('.progress s
 await go(15); ok((await prog()) === '100%', 'progress bar at 100% on slide 15');
 await page.mouse.move(640, 300); await page.waitForTimeout(250);
 await bar('Start: back to the cover').click(); await page.waitForTimeout(100); ok((await slideNo()) === 1, 'faint bottom "Start" shortcut → cover');
-ok((await page.locator('.quick-start').count()) === 0, 'Start shortcut hidden on the cover');
+await page.mouse.move(640, 300); await page.waitForTimeout(250);
+await bar('Start the presentation').click(); await page.waitForTimeout(100); ok((await slideNo()) === 2, 'faint "Start →" on the cover → slide 2');
 
 // ---- contents links ----
 await go(2);

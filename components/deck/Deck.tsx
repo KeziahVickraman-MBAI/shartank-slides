@@ -175,19 +175,26 @@ export default function Deck() {
         </div>
       </main>
 
-      {index > 0 && (
-        <button
-          type="button"
-          className="quick-start no-print"
-          onClick={(e) => {
-            if (e.detail > 0) e.currentTarget.blur();
-            navigate(0);
-          }}
-          aria-label="Start: back to the cover"
-        >
-          <span aria-hidden="true">⤒</span> Start
-        </button>
-      )}
+      {/* Faint shortcut: on the cover it starts the presentation; elsewhere it goes back to the cover. */}
+      <button
+        type="button"
+        className="quick-start no-print"
+        onClick={(e) => {
+          if (e.detail > 0) e.currentTarget.blur();
+          navigate(index === 0 ? 1 : 0);
+        }}
+        aria-label={index === 0 ? "Start the presentation" : "Start: back to the cover"}
+      >
+        {index === 0 ? (
+          <>
+            Start <span aria-hidden="true">→</span>
+          </>
+        ) : (
+          <>
+            <span aria-hidden="true">⤒</span> Start
+          </>
+        )}
+      </button>
 
       <nav
         className="bar"
