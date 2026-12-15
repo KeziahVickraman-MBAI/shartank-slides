@@ -60,7 +60,12 @@ await go(15); ok((await prog()) === '100%', 'progress bar at 100% on slide 15');
 await page.mouse.move(640, 300); await page.waitForTimeout(250);
 await bar('Start: back to the cover').click(); await page.waitForTimeout(100); ok((await slideNo()) === 1, 'faint bottom "Start" shortcut → cover');
 await page.mouse.move(640, 300); await page.waitForTimeout(250);
-await bar('Start the presentation').click(); await page.waitForTimeout(100); ok((await slideNo()) === 2, 'faint "Start →" on the cover → slide 2');
+await page.waitForTimeout(4500); // let the cover animation finish
+await bar('Start: play the cover animation').click(); await page.waitForTimeout(1700);
+ok((await slideNo()) === 1, 'cover "▶ Start" stays on the cover');
+const swimT = await page.evaluate(() => document.querySelector('.frame.active .snarks-swim').getAnimations()[0]?.currentTime ?? -1);
+ok(swimT >= 0 && swimT < 2600, `cover "▶ Start" replays the Snarks swim (t=${Math.round(swimT)}ms)`);
+if (await page.evaluate(() => !!document.fullscreenElement)) await page.evaluate(() => document.exitFullscreen());
 
 // ---- contents links ----
 await go(2);

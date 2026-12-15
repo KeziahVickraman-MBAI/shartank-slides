@@ -59,6 +59,28 @@ export default function Deck() {
     setPlayKeys((k) => k.map((v, j) => (j === i ? v + 1 : v)));
   }, []);
 
+  // Cover "Start": go full screen (if not already), then replay the cover animation once the screen
+  // has settled, so the audience sees Snarks swim in and the Sharks hop on the big screen.
+  const startCover = useCallback(() => {
+    if (isFullscreen() || !fsSupported) {
+      replay(0);
+      return;
+    }
+    let done = false;
+    const play = () => {
+      if (done) return;
+      done = true;
+      document.removeEventListener("fullscreenchange", onChange);
+      document.removeEventListener("webkitfullscreenchange", onChange);
+      window.setTimeout(() => replay(0), 350);
+    };
+    const onChange = () => play();
+    document.addEventListener("fullscreenchange", onChange);
+    document.addEventListener("webkitfullscreenchange", onChange);
+    window.setTimeout(play, 1200); // full screen refused or slow: play anyway
+    toggleFullscreen();
+  }, [fsSupported, replay]);
+
   // Keyboard: ← → PageUp PageDown Space, Home, End, A (appendix), F (full screen), Esc.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -181,19 +203,12 @@ export default function Deck() {
         className="quick-start no-print"
         onClick={(e) => {
           if (e.detail > 0) e.currentTarget.blur();
-          navigate(index === 0 ? 1 : 0);
+          if (index === 0) startCover();
+          else navigate(0);
         }}
-        aria-label={index === 0 ? "Start the presentation" : "Start: back to the cover"}
+        aria-label={index === 0 ? "Start: play the cover animation" : "Start: back to the cover"}
       >
-        {index === 0 ? (
-          <>
-            Start <span aria-hidden="true">→</span>
-          </>
-        ) : (
-          <>
-            <span aria-hidden="true">⤒</span> Start
-          </>
-        )}
+        <span aria-hidden="true">{index === 0 ? "▶" : "⤒"}</span> Start
       </button>
 
       {/* Only the very bottom edge reveals the bar, so the Start shortcut just above it stays reachable. */}
