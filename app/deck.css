@@ -1,0 +1,59 @@
+/* Verbatim from reference/deck.html <style> (only font URLs made absolute). Do not edit: slide design source of truth. */
+@font-face{font-family:Fraunces;font-weight:600;src:url(/fonts/fraunces-latin-600-normal.woff2)}
+@font-face{font-family:Fraunces;font-weight:800;src:url(/fonts/fraunces-latin-800-normal.woff2)}
+@font-face{font-family:Fraunces;font-weight:600;font-style:italic;src:url(/fonts/fraunces-latin-600-italic.woff2)}
+@font-face{font-family:Figtree;font-weight:400;src:url(/fonts/figtree-latin-400-normal.woff2)}
+@font-face{font-family:Figtree;font-weight:600;src:url(/fonts/figtree-latin-600-normal.woff2)}
+@font-face{font-family:Figtree;font-weight:800;src:url(/fonts/figtree-latin-800-normal.woff2)}
+@font-face{font-family:Caveat;font-weight:700;src:url(/fonts/caveat-latin-700-normal.woff2)}
+
+:root{
+  --ink:#1f3347; --muted:#5b6b78; --paper:#fbf6ec; --cream:#fffaf1; --belly:#fff1dc;
+  --aqua:#9edbd5; --aqua-d:#4fa9a2; --sea:#a9d2f0; --sea-d:#3f86c4; --lav:#c9c3f3; --lav-d:#7b70d6;
+  --blush:#f7b8b8; --coral:#e2685a; --gold:#f2c14e; --mint:#bfe6c4; --mint-d:#3f8f55;
+}
+@page{size:1280px 720px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#ddd}
+body{font-family:Figtree,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.slide{width:1280px;height:720px;position:relative;overflow:hidden;background:var(--paper);page-break-after:always;padding:46px 64px 70px}
+.slide::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(circle at 1180px 90px, rgba(158,219,213,.35) 0 26px, transparent 27px),
+  radial-gradient(circle at 1225px 150px, rgba(169,210,240,.35) 0 12px, transparent 13px),
+  radial-gradient(circle at 1150px 165px, rgba(201,195,243,.35) 0 7px, transparent 8px);pointer-events:none}
+.wave{position:absolute;left:0;right:0;bottom:0;height:60px;z-index:0}
+.foot{position:absolute;left:64px;right:64px;bottom:18px;display:flex;justify-content:space-between;font-size:13px;color:var(--muted);z-index:2;font-weight:600}
+.foot b{color:var(--ink)}
+.tag{display:inline-flex;align-items:center;gap:8px;background:var(--cream);border:2.5px solid var(--ink);border-radius:999px;padding:4px 14px 4px 6px;font-weight:800;font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+.tag i{font-style:normal;background:var(--ink);color:var(--cream);border-radius:999px;padding:2px 9px;font-size:13px}
+.tag .ct{color:var(--muted);font-weight:600;text-transform:none;letter-spacing:0}
+h1{font-family:Fraunces,serif;font-weight:800;font-size:44px;line-height:1.06;margin:14px 0 6px;letter-spacing:-.01em;position:relative;z-index:1}
+h1 em{font-style:italic;font-weight:600;color:var(--sea-d)}
+.sub{font-size:19px;color:var(--muted);max-width:1000px;line-height:1.4;position:relative;z-index:1}
+.hand{font-family:Caveat,cursive;font-weight:700}
+.card{background:var(--cream);border:2.5px solid var(--ink);border-radius:22px;box-shadow:5px 6px 0 var(--ink);padding:18px 20px;position:relative;z-index:1}
+.card h3{font-family:Fraunces,serif;font-weight:800;font-size:21px;margin-bottom:6px}
+.card p,.card li{font-size:15.5px;line-height:1.42}
+.card ul{padding-left:18px}
+.card li{margin:3px 0}
+.chip{display:inline-block;border:2px solid var(--ink);border-radius:999px;padding:3px 11px;font-size:14px;font-weight:600;margin:3px 4px 3px 0;background:#fff}
+.c-aqua{background:var(--aqua)}.c-sea{background:var(--sea)}.c-lav{background:var(--lav)}.c-blush{background:var(--blush)}.c-gold{background:var(--gold)}.c-mint{background:var(--mint)}.c-belly{background:var(--belly)}.c-white{background:#fff}
+.lbl{font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.grid{display:grid;gap:22px;position:relative;z-index:1}
+.photo{border:2.5px solid var(--ink);border-radius:18px;box-shadow:5px 6px 0 var(--ink);overflow:hidden;background:#fff;position:relative;z-index:1}
+.photo img{display:block;width:100%;height:100%;object-fit:cover}
+.sticky{position:absolute;z-index:3;font-family:Caveat,cursive;font-weight:700;font-size:24px;line-height:1.05;padding:10px 14px;border:2px solid var(--ink);border-radius:6px;box-shadow:3px 4px 0 var(--ink)}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2.5px solid var(--ink);font-weight:800;font-size:15px;background:#fff;flex:none}
+.arrow{font-family:Caveat,cursive;font-size:30px;font-weight:700}
+.placeholder{border:2.5px dashed var(--muted);border-radius:16px;color:var(--muted);display:grid;place-items:center;text-align:center;font-weight:600;font-size:14px;background:rgba(255,255,255,.5)}
+.gate{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:var(--cream);font-weight:800;font-size:12.5px;letter-spacing:.06em;border-radius:8px;padding:4px 9px;text-transform:uppercase}
+.dv{display:flex;gap:8px;align-items:center;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.dv span{border:2px solid var(--ink);border-radius:8px;padding:2px 8px}
+table{border-collapse:separate;border-spacing:0;width:100%}
+.shark{display:block;filter:drop-shadow(4px 5px 0 rgba(31,51,71,.18))}
+
+.flowrow{display:flex;align-items:center;gap:8px}
+.step{border:2.5px solid var(--ink);border-radius:14px;padding:6px 12px;font-weight:800;font-size:15px;background:#fff;box-shadow:3px 3px 0 var(--ink)}
+.mini{font-size:13.5px;line-height:1.35}
+.shot{border:2.5px solid var(--ink);border-radius:12px;overflow:hidden;background:#fff;box-shadow:3px 4px 0 var(--ink)}
+.s1c .mini{font-size:15.5px}.s4 .mini{font-size:15.5px}.s4 ul li{margin-bottom:9px}.shot img{display:block;width:100%;height:118px;object-fit:cover;object-position:top}
