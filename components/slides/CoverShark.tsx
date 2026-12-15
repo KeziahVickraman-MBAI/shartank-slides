@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties, type KeyboardEvent } from "react";
+import { useSlide } from "@/components/deck/SlideContext";
 
 /* Cover Sharks behave like the Sharks on syntheticsharktank.vercel.app:
    hover or focus → a squash, 56 px hop and full spin, repeating, with a pulsing shadow underneath;
@@ -8,7 +9,11 @@ import { useEffect, useRef, type CSSProperties, type KeyboardEvent } from "react
    Sparks: confetti and stars). Reduced motion: no hop, and the burst only fades in place. */
 
 type Kind = "shop" | "coins" | "confetti";
-type Props = { src: string; alt: string; kind: Kind; left: number; top: number; width: number; rotate?: number };
+type Props = {
+  src: string; alt: string; kind: Kind; left: number; top: number; width: number; rotate?: number;
+  /** ms after the cover opens to do one hop, spin and burst (while Snarks swims in). */
+  introAt?: number;
+};
 
 const HOP = 56;
 const RUN = 1.15; // s, one hop
@@ -28,7 +33,8 @@ const pose = (r: number, y: number, spin: number, sx: number, sy: number) =>
 
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-export default function CoverShark({ src, alt, kind, left, top, width, rotate = 0 }: Props) {
+export default function CoverShark({ src, alt, kind, left, top, width, rotate = 0, introAt }: Props) {
+  const { active, playKey } = useSlide();
   const img = useRef<HTMLImageElement>(null);
   const shadow = useRef<HTMLSpanElement>(null);
   const hops = useRef<Animation[]>([]);
@@ -76,6 +82,28 @@ export default function CoverShark({ src, alt, kind, left, top, width, rotate = 
     const r = el.getBoundingClientRect();
     spawnBurst(kind, r.left + r.width / 2, r.top + r.height * 0.45, reduced());
   };
+
+  // Each time the cover opens: one hop + spin with a burst, timed so the three Sharks go in turn.
+  useEffect(() => {
+    if (!active || introAt === undefined || reduced()) return;
+    const t = window.setTimeout(() => {
+      const el = img.current;
+      const sh = shadow.current;
+      if (!el || !sh || hops.current.length) return; // already hopping under the pointer
+      burst();
+      const frames = TIMES.map((t, i) => ({ offset: t, easing: EASE, transform: pose(rotate, Y[i], SPIN[i], SX[i], SY[i]) }));
+      const shFrames = TIMES.map((t, i) => ({
+        offset: t,
+        easing: EASE,
+        transform: `scaleX(${SHADOW_SX[i]})`,
+        opacity: i === TIMES.length - 1 ? 0 : SHADOW_OP[i],
+      }));
+      el.animate(frames, { duration: RUN * 1000 });
+      sh.animate(shFrames, { duration: RUN * 1000 });
+    }, introAt);
+    return () => window.clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [active, playKey, introAt]);
 
   const press = (on: boolean) => img.current?.classList.toggle("is-pressed", on && !reduced());
 

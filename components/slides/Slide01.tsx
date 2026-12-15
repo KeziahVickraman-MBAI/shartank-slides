@@ -26,11 +26,11 @@ export default function Slide01() {
       </p>
       {" "}
       <div style={{ position: "absolute", right: "56px", top: "150px", width: "560px", height: "330px", zIndex: "2" }}>
-        <CoverShark src="/assets/parks.png" alt="Parks, the retail Shark" kind="shop" left={0} top={80} width={190} rotate={-6} />
+        <CoverShark src="/assets/parks.png" alt="Parks, the retail Shark" kind="shop" introAt={900} left={0} top={80} width={190} rotate={-6} />
         {" "}
-        <CoverShark src="/assets/bucks.png" alt="Bucks, the money Shark" kind="coins" left={175} top={20} width={215} />
+        <CoverShark src="/assets/bucks.png" alt="Bucks, the money Shark" kind="coins" introAt={1900} left={175} top={20} width={215} />
         {" "}
-        <CoverShark src="/assets/sparks.png" alt="Sparks, the brand Shark" kind="confetti" left={370} top={85} width={190} rotate={6} />
+        <CoverShark src="/assets/sparks.png" alt="Sparks, the brand Shark" kind="confetti" introAt={2900} left={370} top={85} width={190} rotate={6} />
       </div>
       {" "}
       <SnarksFin className="snarks-swim" style={{ position: "absolute", left: "880px", top: "560px", zIndex: "2" }} width="120" height="113" />
