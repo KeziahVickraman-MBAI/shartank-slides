@@ -122,7 +122,7 @@ export default function Slide07() {
               </div>
               {" "}
               <b style={{ fontFamily: "Fraunces", fontSize: "16px", lineHeight: "1.15", marginTop: "6px" }}>Real inputs</b>
-              <div style={{ fontSize: "13px", lineHeight: "1.3", marginTop: "3px" }}>25 products + class frameworks</div>
+              <div className="wrap-original" style={{ fontSize: "13px", lineHeight: "1.3", marginTop: "3px" }}>25 products + class frameworks</div>
             </div>
             <span style={{ fontWeight: "800", fontSize: "22px", flex: "none", alignSelf: "center" }}>→</span>
             <div className="card c-white lift" style={{ flex: "1 1 0", minWidth: "0", padding: "9px 7px", boxShadow: "3px 4px 0 var(--ink)", borderRadius: "16px", textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center" }}>

@@ -29,6 +29,15 @@ body { -webkit-tap-highlight-color: transparent; }
 .deck:not(.is-armed) .frame { transition: none; }
 .frame.active { opacity: 1; visibility: visible; translate: 0 0; transition: opacity .25s ease, translate .25s ease, visibility 0s; z-index: 1; }
 
+/* ---------- Balanced line breaks: no orphaned last word (wording and line count unchanged) ---------- */
+.slide :is(h1, h3, p, div, li, b, span, a) { text-wrap: balance; }
+/* Blocks split by <br> are not balanced by browsers; "pretty" stops their last word sitting alone. */
+.slide .card.mini, .slide .flip-front > span { text-wrap: pretty; }
+/* A bold title followed by <br> (e.g. "Business Model Canvas") balances as its own box. */
+.slide .card.mini > b { display: inline-block; }
+/* "frameworks" cannot share a line in this narrow card; keep the original wrap (balancing would start a line with "+"). */
+.slide .wrap-original { text-wrap: wrap; }
+
 /* ---------- Control bar ---------- */
 .bar {
   height: 52px; flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px;

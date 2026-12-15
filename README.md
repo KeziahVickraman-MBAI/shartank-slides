@@ -68,7 +68,7 @@ npm run qa
 
 `npm run qa` runs these checks:
 
-1. **Pixel diff:** each slide is compared against the original `deck.html` at 1:1 scale, in its final state (`qa/diff-app/`).
+1. **Pixel diff:** each slide is compared against the original `deck.html` at 1:1 scale, in its final state (`qa/diff-app/`). Slides with orphaned words were deliberately rebalanced (`text-wrap: balance` in `app/globals.css`), so those slides differ by a few percent; the others match to within 0.03%.
 2. **Wording:** each slide's text must be identical to the original.
 3. **Interactions:** keys, footer bar, URL hash and refresh, links, every interactive touch, and printing to a 15-page PDF.
 4. **Layout audit:** checks for text that overflows or leaves its card. It runs on both the original and the app, so the two can be compared.

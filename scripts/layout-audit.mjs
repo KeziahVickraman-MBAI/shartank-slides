@@ -101,5 +101,6 @@ for (let i = 1; i <= 15; i++) {
 }
 const newOnes = app.filter((x) => !ref.includes(x));
 console.log('Pre-existing in original deck.html:', ref.length ? '\n  ' + ref.join('\n  ') : 'none');
+console.log('Remaining in app:', app.length ? '\n  ' + app.join('\n  ') : 'none');
 console.log('New in app (not in original):', newOnes.length ? '\n  ' + newOnes.join('\n  ') : 'none');
 await browser.close();
