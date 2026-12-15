@@ -9,11 +9,11 @@ const out = args.find((a) => !a.startsWith('http') && !a.startsWith('--')) || 'q
 const withUi = args.includes('--with-ui');
 fs.mkdirSync(out, { recursive: true });
 const browser = await chromium.launch();
-// 1280 + 2*12 padding, 720 + 52 bar + 2*12 padding  => scale exactly 1
-const page = await browser.newPage({ viewport: { width: 1304, height: 796 }, reducedMotion: 'reduce' });
+// The stage fills the window, so a 1280×720 window gives scale exactly 1
+const page = await browser.newPage({ viewport: { width: 1280, height: 720 }, reducedMotion: 'reduce' });
 await page.goto(base + '#1');
 await page.evaluate(() => document.fonts.ready);
-if (!withUi) await page.addStyleTag({ content: '[data-added]{visibility:hidden!important}' });
+if (!withUi) await page.addStyleTag({ content: '[data-added],.progress{visibility:hidden!important}' });
 for (let i = 1; i <= 15; i++) {
   await page.evaluate((n) => (location.hash = '#' + n), i);
   await page.waitForFunction((n) => document.querySelector('.frame.active')?.getAttribute('aria-label')?.startsWith(n + ' of'), i);

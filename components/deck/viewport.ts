@@ -4,7 +4,6 @@ import { useSyncExternalStore } from "react";
 
 export const STAGE_W = 1280;
 export const STAGE_H = 720;
-export const BAR_H = 52; // default control bar height (px); compact bar on small screens is 44
 
 type DocFs = Document & { webkitFullscreenElement?: Element; webkitFullscreenEnabled?: boolean; webkitExitFullscreen?: () => void };
 type ElFs = HTMLElement & { webkitRequestFullscreen?: () => void };
@@ -40,14 +39,13 @@ function subscribeViewport(cb: () => void) {
   };
 }
 
-/** Scale that fits the 1280×720 stage into the window above the control bar (letterboxed). */
+/** Scale that fits the whole 1280×720 stage in the window. The control bar overlays the bottom edge
+ *  (it only appears on hover), and the space around the stage is filled with the slide's own
+ *  background, so there is no visible border. */
 function computeScale() {
   const vw = window.innerWidth;
   const vh = window.visualViewport?.height ?? window.innerHeight;
-  const compact = vw <= 720 || vh <= 500;
-  const pad = isFullscreen() ? 0 : compact ? 4 : 12;
-  const bar = compact ? 44 : BAR_H; // keep in sync with .bar heights in globals.css
-  return Math.max(0.1, Math.min((vw - pad * 2) / STAGE_W, (vh - bar - pad * 2) / STAGE_H));
+  return Math.max(0.1, Math.min(vw / STAGE_W, vh / STAGE_H));
 }
 
 const noopSubscribe = () => () => {};

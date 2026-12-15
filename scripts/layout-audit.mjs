@@ -84,7 +84,7 @@ function audit(slides) {
 }
 
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 1304, height: 796 }, reducedMotion: 'reduce' });
+const page = await browser.newPage({ viewport: { width: 1280, height: 720 }, reducedMotion: 'reduce' });
 await page.goto('file://' + path.resolve('reference/deck.html'));
 await page.evaluate(() => document.fonts.ready);
 const ref = await page.evaluate(`(${audit})([...document.querySelectorAll('section.slide')])`);

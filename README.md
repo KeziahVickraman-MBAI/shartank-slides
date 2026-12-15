@@ -25,7 +25,7 @@ No configuration is needed. Vercel detects Next.js, runs `next build` and serves
 
 | Action | Keys / control |
 | --- | --- |
-| Next / previous | `→` `←`, `PageDown` `PageUp`, `Space` (`Shift+Space` goes back), swipe on touch screens, ◀ ▶ in the footer |
+| Next / previous | `→` `←`, `PageDown` `PageUp`, `Space` (`Shift+Space` goes back), swipe on touch screens, ◀ ▶ in the footer bar (it appears when you move the pointer to the bottom edge, or Tab to it) |
 | Cover | `Home` or **⤒ Start** |
 | Last slide (A5) | `End` |
 | Appendix A1 | `A` or **Appendix →** |
@@ -52,7 +52,7 @@ reference/         Original deck.html and the reference PDF (the source of truth
 scripts/           Porting and QA scripts (below)
 ```
 
-Each slide is a fixed 1280×720 stage. It is scaled to fit the window and letterboxed, so it keeps its aspect ratio on a projector, a laptop or a phone.
+Each slide is a fixed 1280×720 stage. It is scaled to fit the window and keeps its aspect ratio; the space around it continues the slide's own background, so there is no border.
 
 ## Quality checks
 

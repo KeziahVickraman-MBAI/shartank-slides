@@ -1,7 +1,7 @@
 /* Deck shell: stage scaling, controls, transitions, interactions and print.
    Slide design itself lives in deck.css (verbatim from the original deck). */
 
-html, body { height: 100%; background: #142536; overflow: hidden; }
+html, body { height: 100%; background: var(--paper); overflow: hidden; }
 body { -webkit-tap-highlight-color: transparent; }
 
 .sr-only {
@@ -13,8 +13,10 @@ body { -webkit-tap-highlight-color: transparent; }
 .deck { position: fixed; inset: 0; display: flex; flex-direction: column; opacity: 0; }
 .deck.is-ready { opacity: 1; }
 .viewport { flex: 1; min-height: 0; display: grid; place-items: center; overflow: hidden; touch-action: pan-y; }
-.stage { position: relative; overflow: hidden; box-shadow: 0 10px 40px rgba(0, 0, 0, .35); background: var(--paper); }
-.deck.is-fullscreen .stage { box-shadow: none; }
+/* No letterbox border: the backdrop continues the active slide's background past the stage edges. */
+.backdrop { grid-area: 1 / 1; position: relative; pointer-events: none; }
+.backdrop > span { position: absolute; display: block; }
+.stage { grid-area: 1 / 1; position: relative; overflow: hidden; }
 .stage-inner { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: 0 0; }
 
 .progress { position: fixed; left: 0; right: 0; top: 0; height: 3px; z-index: 20; background: rgba(255, 250, 241, .12); }
@@ -38,12 +40,15 @@ body { -webkit-tap-highlight-color: transparent; }
 /* "frameworks" cannot share a line in this narrow card; keep the original wrap (balancing would start a line with "+"). */
 .slide .wrap-original { text-wrap: wrap; }
 
-/* ---------- Control bar ---------- */
+/* ---------- Control bar: hidden until the pointer is at the bottom edge (or a control has keyboard focus) ---------- */
 .bar {
-  height: 52px; flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+  opacity: 0; translate: 0 8px; transition: opacity .2s ease, translate .2s ease;
+  height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
   padding: 0 14px; background: #0f1e2c; color: var(--cream); font-family: Figtree, sans-serif; font-weight: 600; font-size: 14px;
   border-top: 1px solid rgba(255, 250, 241, .08);
 }
+.bar:hover, .bar:has(:focus-visible) { opacity: 1; translate: 0 0; }
 .bar-group { display: flex; align-items: center; gap: 8px; flex: 1; }
 .bar-center { justify-content: center; }
 .bar-right { justify-content: flex-end; }
@@ -174,6 +179,35 @@ body { -webkit-tap-highlight-color: transparent; }
 }
 
 /* ---------- Reduced motion: everything shows in its final state ---------- */
+/* ---------- Sharks bob gently on every slide ---------- */
+@keyframes shark-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -3.5%; } }
+.frame.active .slide img[src^="/assets/"] { animation: shark-bob 2.8s ease-in-out infinite; }
+.frame.active .slide img[src$="bucks.png"] { animation-delay: -.95s; }
+.frame.active .slide img[src$="sparks.png"] { animation-delay: -1.9s; }
+
+/* ---------- Cover: Sharks hop on hover (as on syntheticsharktank.vercel.app), Snarks swims in once ---------- */
+.cover-shark { cursor: pointer; transition: scale .15s ease; }
+.cover-shark.is-pressed { scale: .94; }
+.cover-shark-shadow {
+  position: absolute; height: 7%; border-radius: 50%; background: rgba(31, 51, 71, .28); filter: blur(3px);
+  opacity: 0; pointer-events: none;
+}
+@keyframes snarks-swim {
+  0% { translate: -1120px -100px; }
+  12% { translate: -960px -112px; }
+  24% { translate: -800px -96px; }
+  36% { translate: -640px -112px; }
+  48% { translate: -480px -96px; }
+  60% { translate: -330px -108px; }
+  72% { translate: -190px -70px; }
+  84% { translate: -70px -26px; }
+  92% { translate: 8px 4px; }
+  100% { translate: 0 0; }
+}
+@keyframes snarks-caption { from { opacity: 0; translate: -10px 0; } to { opacity: 1; translate: 0 0; } }
+.frame.active .snarks-swim { animation: snarks-swim 3.4s cubic-bezier(.3, .1, .4, 1) .5s both; }
+.frame.active .snarks-caption { animation: snarks-caption .5s ease-out 3.8s both; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .frame, .frame.before { translate: none; }
@@ -185,7 +219,8 @@ body { -webkit-tap-highlight-color: transparent; }
   html, body { height: auto; overflow: visible; background: #fff; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .deck { position: static; display: block; opacity: 1; }
-  .progress, .bar, .no-print, [data-added] { display: none !important; }
+  .progress, .bar, .backdrop, .cover-shark-shadow, .no-print, [data-added] { display: none !important; }
+  .cover-shark { scale: none !important; }
   .viewport { display: block; overflow: visible; }
   .stage { width: auto !important; height: auto !important; overflow: visible; box-shadow: none; }
   .stage-inner { position: static; width: auto; height: auto; transform: none !important; }

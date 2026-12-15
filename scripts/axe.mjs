@@ -3,7 +3,7 @@ import { chromium } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
 const base = process.argv[2] || 'http://localhost:4310/';
 const browser = await chromium.launch();
-const ctx = await browser.newContext({ viewport: { width: 1304, height: 796 }, reducedMotion: 'reduce' });
+const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 }, reducedMotion: 'reduce' });
 const page = await ctx.newPage();
 await page.goto(base + '#1');
 await page.waitForSelector('.deck.is-ready');

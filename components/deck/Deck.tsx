@@ -144,6 +144,9 @@ export default function Deck() {
 
       <main className="viewport" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
         <h1 className="sr-only">Synthetic Shark Tank: class presentation</h1>
+        <div className="backdrop" aria-hidden="true" style={{ width: STAGE_W * scale, height: STAGE_H * scale }}>
+          <span style={backdropStyle(index, scale)} />
+        </div>
         <div className="stage" style={{ width: STAGE_W * scale, height: STAGE_H * scale }}>
           <div className="stage-inner" style={{ transform: `scale(${scale})` }}>
             {slides.map(({ Component, title }, i) => (
@@ -237,4 +240,42 @@ export default function Deck() {
       </nav>
     </div>
   );
+}
+
+/* The area around the stage continues the active slide's background (its paper/water split and
+   wave line), so the slide reaches the window edges without a letterbox border. */
+const PAPER = "#fbf6ec";
+const WATER = "#d8eff0";
+const EXT = 4000; // how far (px) the backdrop reaches beyond the stage on every side
+type Sea = { split: number; waveTop: number; waveY: number; ctrlY: number; stroke: boolean };
+const SEAS: Record<number, Sea> = {
+  0: { split: 0.6, waveTop: 395, waveY: 40, ctrlY: 15, stroke: true }, // cover
+  1: { split: 1, waveTop: 660, waveY: 30, ctrlY: 10, stroke: false }, // bottom wave
+  7: { split: 0.58, waveTop: 380, waveY: 40, ctrlY: 15, stroke: true }, // demo
+  9: { split: 0.6, waveTop: 395, waveY: 40, ctrlY: 15, stroke: true }, // thank you
+};
+
+/** One 160-unit period of the slide's wave path, tiled sideways beyond the stage. */
+function waveTile({ waveY, ctrlY, stroke }: Sea) {
+  const d = `M0 ${waveY} Q 40 ${ctrlY} 80 ${waveY} T 160 ${waveY}`;
+  const svg =
+    `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 60' width='160' height='60' preserveAspectRatio='none'>` +
+    `<path d='${d} V60 H0Z' fill='${WATER}'/>` +
+    (stroke ? `<path d='${d} M0 60 H160' fill='none' stroke='#1f3347' stroke-width='3'/>` : "") +
+    `</svg>`;
+  return `url("data:image/svg+xml,${svg.replace(/#/g, "%23")}")`;
+}
+
+function backdropStyle(index: number, scale: number): React.CSSProperties {
+  const box = { left: -EXT, top: -EXT, right: -EXT, bottom: -EXT };
+  const sea = SEAS[index];
+  if (!sea) return { ...box, background: PAPER };
+  const splitY = EXT + sea.split * STAGE_H * scale;
+  return {
+    ...box,
+    backgroundImage: `${waveTile(sea)}, linear-gradient(180deg, ${PAPER} 0 ${splitY}px, ${WATER} ${splitY}px)`,
+    backgroundRepeat: "repeat-x, no-repeat",
+    backgroundSize: `${160 * scale}px ${60 * scale}px, 100% 100%`,
+    backgroundPosition: `${EXT}px ${EXT + sea.waveTop * scale}px, 0 0`,
+  };
 }

@@ -1,3 +1,4 @@
+import CoverShark from './CoverShark';
 import SnarksFin from './SnarksFin';
 
 export default function Slide01() {
@@ -25,16 +26,16 @@ export default function Slide01() {
       </p>
       {" "}
       <div style={{ position: "absolute", right: "56px", top: "150px", width: "560px", height: "330px", zIndex: "2" }}>
-        <img className="shark" src="/assets/parks.png" style={{ position: "absolute", left: "0", top: "80px", width: "190px", transform: "rotate(-6deg)" }} alt="Parks, the retail Shark" />
+        <CoverShark src="/assets/parks.png" alt="Parks, the retail Shark" kind="shop" left={0} top={80} width={190} rotate={-6} />
         {" "}
-        <img className="shark" src="/assets/bucks.png" style={{ position: "absolute", left: "175px", top: "20px", width: "215px" }} alt="Bucks, the money Shark" />
+        <CoverShark src="/assets/bucks.png" alt="Bucks, the money Shark" kind="coins" left={175} top={20} width={215} />
         {" "}
-        <img className="shark" src="/assets/sparks.png" style={{ position: "absolute", left: "370px", top: "85px", width: "190px", transform: "rotate(6deg)" }} alt="Sparks, the brand Shark" />
+        <CoverShark src="/assets/sparks.png" alt="Sparks, the brand Shark" kind="confetti" left={370} top={85} width={190} rotate={6} />
       </div>
       {" "}
-      <SnarksFin style={{ position: "absolute", left: "880px", top: "560px", zIndex: "2" }} width="120" height="113" />
+      <SnarksFin className="snarks-swim" style={{ position: "absolute", left: "880px", top: "560px", zIndex: "2" }} width="120" height="113" />
       {" "}
-      <div className="hand" style={{ position: "absolute", left: "990px", top: "585px", fontSize: "26px", zIndex: "2", transform: "rotate(-4deg)" }}>← Snarks is lurking</div>
+      <div className="hand snarks-caption" style={{ position: "absolute", left: "990px", top: "585px", fontSize: "26px", zIndex: "2", transform: "rotate(-4deg)" }}>← Snarks is lurking</div>
       {" "}
       <div style={{ position: "absolute", left: "72px", bottom: "62px", zIndex: "2" }}>
         <div className="lbl" style={{ color: "var(--ink)" }}>Presented by</div>
