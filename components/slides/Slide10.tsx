@@ -9,7 +9,7 @@ export default function Slide10() {
       {" "}
       <h1 style={{ fontSize: "100px", marginTop: "70px", position: "relative", zIndex: "2" }}>
         Thank{" "}
-        <em style={{ color: "inherit" }}>you!</em>
+        <em style={{ color: "inherit", fontStyle: "normal", fontWeight: "inherit" }}>you!</em>
       </h1>
       {" "}
       <p className="sub" style={{ fontSize: "26px", color: "var(--ink)", maxWidth: "560px", position: "relative", zIndex: "2" }}>The Sharks are ready for your questions.</p>

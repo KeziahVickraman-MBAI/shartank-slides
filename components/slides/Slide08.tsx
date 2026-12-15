@@ -14,7 +14,7 @@ export default function Slide08() {
       {" "}
       <h1 style={{ fontSize: "96px", marginTop: "40px", position: "relative", zIndex: "2" }}>
         Dive time
-        <em style={{ color: "inherit" }}>!</em>
+        <em style={{ color: "inherit", fontStyle: "normal", fontWeight: "inherit" }}>!</em>
       </h1>
       {" "}
       <p className="sub" style={{ fontSize: "26px", color: "var(--ink)", maxWidth: "620px", position: "relative", zIndex: "2" }}>Let’s step into the tank and see what it looks like, end to end.</p>
