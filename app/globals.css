@@ -179,6 +179,9 @@ body { -webkit-tap-highlight-color: transparent; }
 }
 
 /* ---------- Reduced motion: everything shows in its final state ---------- */
+/* Slide 7: dashed divider between each step's icon row and its title. */
+.step-rule { display: block; width: 78%; border-top: 2px dashed #f0a497; margin: 9px 0 1px; }
+
 /* ---------- Sharks bob gently on every slide ---------- */
 @keyframes shark-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -3.5%; } }
 .frame.active .slide img[src^="/assets/"] { animation: shark-bob 2.8s ease-in-out infinite; }

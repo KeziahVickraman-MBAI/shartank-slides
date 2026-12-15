@@ -90,6 +90,7 @@ export default function Slide07() {
                 </div>
               </div>
               {" "}
+              <span className="step-rule" aria-hidden="true" />
               <b style={{ fontFamily: "Fraunces", fontSize: "16px", lineHeight: "1.15", marginTop: "6px" }}>Your brief</b>
               <div style={{ fontSize: "13px", lineHeight: "1.3", marginTop: "3px" }}>5 answers on the problem</div>
             </div>
@@ -105,6 +106,7 @@ export default function Slide07() {
                 </div>
               </div>
               {" "}
+              <span className="step-rule" aria-hidden="true" />
               <b style={{ fontFamily: "Fraunces", fontSize: "16px", lineHeight: "1.15", marginTop: "6px" }}>Play first</b>
               <div style={{ fontSize: "13px", lineHeight: "1.3", marginTop: "3px" }}>a what-if card, before any idea</div>
             </div>
@@ -121,6 +123,7 @@ export default function Slide07() {
                 </div>
               </div>
               {" "}
+              <span className="step-rule" aria-hidden="true" />
               <b style={{ fontFamily: "Fraunces", fontSize: "16px", lineHeight: "1.15", marginTop: "6px" }}>Real inputs</b>
               <div className="wrap-original" style={{ fontSize: "13px", lineHeight: "1.3", marginTop: "3px" }}>25 products + class frameworks</div>
             </div>
@@ -138,6 +141,7 @@ export default function Slide07() {
                 </div>
               </div>
               {" "}
+              <span className="step-rule" aria-hidden="true" />
               <b style={{ fontFamily: "Fraunces", fontSize: "14px", lineHeight: "1.15", marginTop: "6px", whiteSpace: "nowrap" }}>Antialgorithm</b>
               <div style={{ fontSize: "12px", fontWeight: "700", color: "var(--sea-d)", marginTop: "1px" }}>(open-source GitHub skill)</div>
               <div style={{ fontSize: "13px", lineHeight: "1.3", marginTop: "3px" }}>name the obvious answer, avoid it</div>
@@ -183,6 +187,7 @@ export default function Slide07() {
                 </div>
               </div>
               {" "}
+              <span className="step-rule" aria-hidden="true" />
               <b style={{ fontFamily: "Fraunces", fontSize: "16px", lineHeight: "1.15", marginTop: "6px" }}>Novelty measured</b>
               <div style={{ fontSize: "13px", lineHeight: "1.3", marginTop: "3px" }}>how far from the plain chatbot</div>
             </div>
