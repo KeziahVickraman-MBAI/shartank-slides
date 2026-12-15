@@ -175,7 +175,14 @@ export default function Deck() {
         </div>
       </main>
 
-      <nav className="bar" aria-label="Slide controls">
+      <nav
+        className="bar"
+        aria-label="Slide controls"
+        // A mouse click leaves no focus behind, so the bar hides again when the pointer leaves it.
+        onClick={(e) => {
+          if (e.detail > 0) (e.target as HTMLElement).closest("button")?.blur();
+        }}
+      >
         <div className="bar-group">
           <button type="button" className="btn" onClick={() => navigate(0)} aria-label="Start (go to the cover)">
             <span aria-hidden="true">⤒</span>

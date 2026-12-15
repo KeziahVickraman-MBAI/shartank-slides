@@ -186,15 +186,16 @@ body { -webkit-tap-highlight-color: transparent; }
 .frame.active .slide img[src$="sparks.png"] { animation-delay: -1.9s; }
 
 /* ---------- Cover: Sharks hop on hover (as on syntheticsharktank.vercel.app), Snarks swims in once ---------- */
-.cover-shark { cursor: pointer; transition: scale .15s ease; }
+.cover-shark-hit { position: absolute; display: block; cursor: pointer; }
+.cover-shark { transition: scale .15s ease; }
 .cover-shark.is-pressed { scale: .94; }
 .cover-shark-shadow {
   position: absolute; height: 7%; border-radius: 50%; background: rgba(31, 51, 71, .28); filter: blur(3px);
   opacity: 0; pointer-events: none;
 }
 @keyframes snarks-swim {
-  0% { translate: -1120px -100px; }
-  12% { translate: -960px -112px; }
+  0% { translate: -1000px -100px; opacity: 0; }
+  12% { translate: -860px -112px; opacity: 1; }
   24% { translate: -800px -96px; }
   36% { translate: -640px -112px; }
   48% { translate: -480px -96px; }

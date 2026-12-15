@@ -92,15 +92,13 @@ export default function CoverShark({ src, alt, kind, left, top, width, rotate = 
   return (
     <>
       <span ref={shadow} className="cover-shark-shadow" style={shadowStyle} aria-hidden="true" data-added />
-      <img
-        ref={img}
-        className="shark cover-shark"
-        src={src}
-        style={{ position: "absolute", left: `${left}px`, top: `${top}px`, width: `${width}px`, ...(rotate ? { transform: `rotate(${rotate}deg)` } : {}) }}
-        alt={alt}
+      {/* The hit box stays put (like the live site's <figure>) while the image inside hops and spins. */}
+      <span
+        className="cover-shark-hit"
+        style={{ left: `${left}px`, top: `${top}px`, width: `${width}px` }}
         role="button"
         tabIndex={0}
-        draggable={false}
+        aria-label={alt}
         onPointerEnter={startHop}
         onPointerLeave={() => {
           press(false);
@@ -112,7 +110,16 @@ export default function CoverShark({ src, alt, kind, left, top, width, rotate = 
         onPointerUp={() => press(false)}
         onClick={burst}
         onKeyDown={onKey}
-      />
+      >
+        <img
+          ref={img}
+          className="shark cover-shark"
+          src={src}
+          style={{ display: "block", width: "100%", ...(rotate ? { transform: `rotate(${rotate}deg)` } : {}) }}
+          alt=""
+          draggable={false}
+        />
+      </span>
     </>
   );
 }
