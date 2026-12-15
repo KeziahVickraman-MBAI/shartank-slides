@@ -22,6 +22,16 @@ export default function Deck() {
   const fs = useIsFullscreen();
   const fsSupported = useFullscreenSupported();
   const ready = useHydrated();
+  // Slide transitions are switched on only after the first painted frame, so opening /#7 shows
+  // slide 7 straight away instead of cross-fading from the server-rendered cover.
+  const [armed, setArmed] = useState(false);
+  useEffect(() => {
+    if (!ready) return;
+    let id = requestAnimationFrame(() => {
+      id = requestAnimationFrame(() => setArmed(true));
+    });
+    return () => cancelAnimationFrame(id);
+  }, [ready]);
 
   // playKeys[i] increments every time slide i opens (or Replay is pressed); JS animations key off it.
   const [playKeys, setPlayKeys] = useState<number[]>(() => Array(TOTAL).fill(0));
@@ -32,6 +42,7 @@ export default function Deck() {
   }
 
   const frameRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const pointerFocus = useRef(false); // true when the current focus came from a mouse/touch press
   const touch = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
@@ -54,8 +65,12 @@ export default function Deck() {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const t = e.target as HTMLElement | null;
       if (t?.closest("input, textarea, select, [contenteditable='true']")) return;
-      // Space on a focused control activates that control instead of turning the page.
-      const onControl = Boolean(t?.closest("button, a, [role='button'], [tabindex]:not([tabindex='-1'])"));
+      if (e.key === "Tab") pointerFocus.current = false;
+      // Space on a keyboard-focused control activates that control instead of turning the page.
+      // After a mouse/touch click, focus stays on the clicked control; Space then still turns the
+      // page (and preventDefault stops it re-clicking that control).
+      const control = t?.closest("button, a, [role='button'], [tabindex]:not([tabindex='-1'])");
+      const onControl = Boolean(control) && !pointerFocus.current;
       switch (e.key) {
         case "ArrowRight":
         case "PageDown":
@@ -93,8 +108,15 @@ export default function Deck() {
           break;
       }
     };
+    const onPointer = () => {
+      pointerFocus.current = true;
+    };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onPointer, true);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onPointer, true);
+    };
   }, [index]);
 
   // Swipe left/right on touch screens.
@@ -115,7 +137,7 @@ export default function Deck() {
   const isAppendix = index >= APPENDIX_START - 1;
 
   return (
-    <div className={`deck${ready ? " is-ready" : ""}${fs ? " is-fullscreen" : ""}`}>
+    <div className={`deck${ready ? " is-ready" : ""}${armed ? " is-armed" : ""}${fs ? " is-fullscreen" : ""}`}>
       <div className="progress" aria-hidden="true">
         <span style={{ width: `${((index + 1) / TOTAL) * 100}%` }} />
       </div>

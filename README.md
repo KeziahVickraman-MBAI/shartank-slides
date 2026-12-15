@@ -59,6 +59,7 @@ Each slide is a fixed 1280×720 stage. It is scaled to fit the window and letter
 The slide components were generated from `reference/deck.html` by `scripts/convert.mjs` and then had the interactions added by hand. To re-run the checks, build first, then:
 
 ```bash
+npx playwright install chromium   # once: browser for the checks
 npm run build
 npm run qa:serve            # in a second terminal: serves ./out on :4310
 npm run qa:baseline         # once: screenshots the original deck.html

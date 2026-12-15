@@ -162,14 +162,14 @@ export default function Slide06() {
               <text x="156.0" y="180" textAnchor="middle" fontFamily="Figtree" fontWeight="700" fontSize="11.5" fill="#1f3347">More novel →</text>
               <text transform="translate(14 86.0) rotate(-90)" textAnchor="middle" fontFamily="Figtree" fontWeight="700" fontSize="11.5" fill="#1f3347">More practical →</text>
               <g {...legend("ai")}>
-                <title data-added>{`Human + AI chat: ${show.ai ? "hide" : "show"} these ideas`}</title>
+                <desc data-added>Show or hide these ideas on the chart</desc>
                 <rect className="legend-hit" x="296" y="24" width="80" height="36" rx="6" fill="transparent" />
                 <rect x="301" y="34" width="12" height="12" transform="rotate(45 307 40)" fill="#8a5cd6" />
                 <text x="320" y="38" fontFamily="Figtree" fontWeight="800" fontSize="12.5" fill="#8a5cd6">Human +</text>
                 <text x="320" y="53" fontFamily="Figtree" fontWeight="800" fontSize="12.5" fill="#8a5cd6">AI chat</text>
               </g>
               <g {...legend("us")}>
-                <title data-added>{`Our platform: ${show.us ? "hide" : "show"} these ideas`}</title>
+                <desc data-added>Show or hide these ideas on the chart</desc>
                 <rect className="legend-hit" x="296" y="82" width="80" height="36" rx="6" fill="transparent" />
                 <circle cx="307" cy="98" r="7.5" fill="#3a56d0" />
                 <text x="320" y="96" fontFamily="Figtree" fontWeight="800" fontSize="12.5" fill="#3a56d0">Our</text>

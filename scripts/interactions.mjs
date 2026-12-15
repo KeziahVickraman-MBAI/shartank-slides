@@ -139,18 +139,66 @@ ok(['https://github.com/mankidev/antialgorithm', 'https://github.com/tt-a1i/arch
 
 ok(errors.length === 0, `no console/page errors${errors.length ? ': ' + errors.join(' | ') : ''}`);
 
-// ---- print / PDF ----
-const pp = await ctx.newPage();
-await pp.goto(base + '#6');
-await pp.waitForSelector('.deck.is-ready');
-await pp.evaluate(() => document.fonts.ready);
-await pp.locator('.frame.active .flip').first().click().catch(() => {}); // interactive state must not leak to print
-await pp.emulateMedia({ media: 'print' });
+// ---- Space after a mouse click turns the page (focus stays on the clicked control) ----
+await go(1);
+await bar('Next slide').click(); await page.waitForTimeout(50);
+await page.keyboard.press('Space'); await page.waitForTimeout(50);
+ok((await slideNo()) === 3, 'Space after clicking ▶ advances (does not re-click the button)');
+await bar('Start (go to the cover)').click(); await page.waitForTimeout(50);
+await page.keyboard.press('Space'); await page.waitForTimeout(50);
+ok((await slideNo()) === 2, 'Space after clicking "⤒ Start" advances to slide 2');
+await go(12);
+await page.locator('.frame.active .concepts > .card').nth(0).click();
+await page.keyboard.press('Space'); await page.waitForTimeout(350);
+ok((await slideNo()) === 13, 'Space after clicking a concept card advances');
+await go(12);
+await page.locator('.frame.active .concepts > .card').nth(0).focus();
+await page.keyboard.press('Tab'); await page.keyboard.press('Shift+Tab');
+await page.keyboard.press('Space'); await page.waitForTimeout(100);
+ok((await slideNo()) === 12, 'Space on a keyboard-focused card activates it instead of turning the page');
+
+// ---- print / PDF: clean, and with every interactive state switched on ----
+const printPdf = async (file, dirty) => {
+  const pp = await ctx.newPage();
+  await pp.goto(base + '#1');
+  await pp.waitForSelector('.deck.is-ready');
+  await pp.evaluate(() => document.fonts.ready);
+  const nav = async (n) => { await pp.evaluate((x) => (location.hash = '#' + x), n); await pp.waitForTimeout(350); };
+  if (dirty) {
+    await nav(3); await pp.locator('.frame.active .pinch').nth(1).click();
+    await nav(6); await pp.waitForTimeout(1600); await pp.locator('.frame.active .chart .legend').first().click();
+    await pp.locator('.frame.active .chart .grp').nth(1).locator('.pt').first().hover();
+    await nav(7); await pp.locator('.frame.active .flip').nth(0).click(); await pp.locator('.frame.active .flip').nth(3).click();
+    await nav(12); await pp.locator('.frame.active .concepts > .card').nth(2).click();
+    await nav(14); await pp.locator('.frame.active .cmp > div').nth(2).click();
+    await pp.waitForTimeout(700);
+  }
+  await pp.emulateMedia({ media: 'print' });
+  await pp.pdf({ path: file, preferCSSPageSize: true, printBackground: true });
+  await pp.close();
+  return (fs.readFileSync(file, 'latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
+};
 fs.mkdirSync('qa', { recursive: true });
-await pp.pdf({ path: 'qa/print.pdf', preferCSSPageSize: true, printBackground: true });
-const pdf = fs.readFileSync('qa/print.pdf', 'latin1');
-const pages = (pdf.match(/\/Type\s*\/Page[^s]/g) || []).length;
+const pages = await printPdf('qa/print.pdf', false);
 ok(pages === 15, `print: ${pages} pages (expect 15)`);
+const dirtyPages = await printPdf('qa/print-dirty.pdf', true);
+ok(dirtyPages === 15, `print with interactive states on: ${dirtyPages} pages`);
+const { execFileSync } = await import('node:child_process');
+const { PNG } = await import('pngjs');
+const pixelmatch = (await import('pixelmatch')).default;
+fs.rmSync('qa/print-cmp', { recursive: true, force: true });
+fs.mkdirSync('qa/print-cmp', { recursive: true });
+execFileSync('pdftoppm', ['-r', '48', '-png', 'qa/print.pdf', 'qa/print-cmp/c']);
+execFileSync('pdftoppm', ['-r', '48', '-png', 'qa/print-dirty.pdf', 'qa/print-cmp/d']);
+let leaks = [];
+for (let i = 1; i <= 15; i++) {
+  const n = String(i).padStart(2, '0');
+  const A = PNG.sync.read(fs.readFileSync(`qa/print-cmp/c-${n}.png`));
+  const B = PNG.sync.read(fs.readFileSync(`qa/print-cmp/d-${n}.png`));
+  const px = pixelmatch(A.data, B.data, null, A.width, A.height, { threshold: 0.1 });
+  if (px > 0) leaks.push(`${i}:${px}px`);
+}
+ok(leaks.length === 0, `print ignores interactive states (flips, toggles, highlights, focus)${leaks.length ? ' leaks on ' + leaks.join(', ') : ''}`);
 
 await browser.close();
 console.log(failed ? `\n${failed} check(s) FAILED` : '\nall checks passed');

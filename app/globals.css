@@ -26,6 +26,7 @@ body { -webkit-tap-highlight-color: transparent; }
   transition: opacity .25s ease, translate .25s ease, visibility 0s linear .25s;
 }
 .frame.before { translate: -24px 0; }
+.deck:not(.is-armed) .frame { transition: none; }
 .frame.active { opacity: 1; visibility: visible; translate: 0 0; transition: opacity .25s ease, translate .25s ease, visibility 0s; z-index: 1; }
 
 /* ---------- Control bar ---------- */
@@ -189,5 +190,11 @@ body { -webkit-tap-highlight-color: transparent; }
   .ribbon .dia.on > path { stroke-width: 3; }
   .ribbon .pinch.on rect { fill: #fff; stroke-width: 2.5; }
   .cmp[data-col] > div { box-shadow: none !important; }
-  .concepts > .card { outline-color: transparent !important; box-shadow: 4px 5px 0 var(--ink) !important; }
+  .slide .concepts > .card:nth-child(n) { outline-color: transparent !important; box-shadow: 4px 5px 0 var(--ink) !important; }
+  /* Hover effects (the pointer may rest on the slide while printing). */
+  .concepts > .card, .lift, .toc-link, .cmp > div { translate: none !important; }
+  .lift { box-shadow: 3px 4px 0 var(--ink) !important; }
+  .toc-link:hover b { color: inherit; }
+  .chart .pt { filter: none !important; }
+  .deck-link, .ext-link { text-decoration: none !important; }
 }
